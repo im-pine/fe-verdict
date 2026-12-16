@@ -31,7 +31,8 @@
 | 속성군 | 대상 속성 | 디자인 값으로 보는 표기 |
 |---|---|---|
 | 색 | color · background(-color) · border-*-color · outline-color · fill · stroke · text-decoration-color · caret/accent-color · 그림자 · 그라디언트 안의 색 | hex · rgb(a) · hsl(a) · 이름 색 · 그 밖의 색 함수 |
-| 간격 · 크기 | padding · margin · gap · inset(top/right/bottom/left) · width/height(min/max 포함) | 절대 길이(px, rem, em 등). 상대 레이아웃 값(`%`, `vw`, `vh`, `fr`, 내용 키워드)은 기본 비대상 후보 |
+| 간격 (`spacing`) | padding · margin · gap · inset(top/right/bottom/left) | 절대 길이(px, rem, em 등). 상대 레이아웃 값(`%`, `vw`, `vh`, `fr`, 내용 키워드)은 기본 비대상 후보 |
+| 크기 (`layout_size`) | width/height(min/max 포함) | 위와 같음. 면제 값은 `exemptions.spacing`을 함께 쓴다. 속성군별 수준 조정은 [`../configuration.md`](../configuration.md) §3 · §4 (사용자 결정 2026-12-17) |
 | 타이포그래피 | font-family · font-size · font-weight · line-height · letter-spacing | 글꼴 이름 · 길이 · 숫자 굵기 · 행간 · 자간 |
 | 장식 | border-radius · box-shadow · border-width · outline-width · opacity · z-index | 길이 · 그림자 정의 · 숫자 |
 
