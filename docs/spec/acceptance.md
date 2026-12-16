@@ -59,7 +59,7 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 
 | 시나리오 | fixture | 주입 내용(요약) | 기대 전체 판정 | 기대 결과 (F-ID: 상태) | 필수 증거 |
 |---|---|---|---|---|---|
-| AS-04 | FX-DEF-01 | 카드 가격 글자 18→19px | BLOCKED | F-DES-08: FAIL (연쇄 허용: F-DES-06 · F-DES-12, 주입 방식에 따른 STY) | 요소별 기대 18 · 실측 19px, Figma 노드 ID, 기준 · 실제 · 차이 이미지 |
+| AS-04 | FX-DEF-01 | 카드 가격 글자 18→19px | BLOCKED | F-DES-08: FAIL (연쇄 허용: F-DES-06 · F-DES-12, 주입 방식에 따른 STY) | 요소별 기대 18 · 실측 19px, 디자인 노드 ID, 기준 · 실제 · 차이 이미지 |
 | AS-05 | FX-DEF-02 | 카드 그리드 `gap-x-6`→`gap-x-8` | BLOCKED | F-DES-07: FAIL(24→32px) (연쇄 허용: F-DES-06 · F-DES-12) | 간격 기대 · 실측, 화면 조합 |
 | AS-06 | FX-DEF-03 | 상품명 굵기 500→700 | BLOCKED | F-DES-08: FAIL (연쇄 허용: F-DES-06 · F-DES-12) | 굵기 기대 · 실측 |
 | AS-07 | FX-DEF-04 | 상품명 `text-heading`→`text-body` | BLOCKED | F-DES-09: FAIL · F-STY-10: PASS · F-STY-01: PASS | 색 기대 · 실측 · ΔE |
@@ -70,10 +70,10 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 | AS-12 | FX-DEF-09 | 선택된 칩 배경색 변경 | BLOCKED | F-DES-11: FAIL(선택 상태) · F-DES-09: FAIL | 도달 단계 · 확인 조건 결과, 상태 캡처 |
 | AS-13 | FX-DEF-10 | 웹 글꼴 로딩 제거 → 대체 글꼴 | BLOCKED | F-DES-08: FAIL(실제 글꼴) — F-TRU-26 ERROR와의 경계는 §6-3 | 실제 로드된 글꼴 목록, 기대 글꼴 |
 | AS-14 | FX-DEF-11 | 카드 모서리 12→4px | BLOCKED | F-DES-09: FAIL(반경) | 모서리별 기대 · 실측 |
-| AS-15 | FX-DEF-12 | 로딩 스켈레톤 상태: 계약 상태 정의와 디자인 범위에 있으나 Figma 노드 없음 | PENDING | F-DES-11: NO_REFERENCE · F-DES-13: NO_REFERENCE(범위 안) · 같은 상태의 다른 카테고리 검사: AS-01과 같음 | 범위 안 기준 누락 목록, 사유(상태 노드 없음) |
+| AS-15 | FX-DEF-12 | 로딩 스켈레톤 상태: 계약 상태 정의와 디자인 범위에 있으나 디자인 노드 없음 | PENDING | F-DES-11: NO_REFERENCE · F-DES-13: NO_REFERENCE(범위 안) · 같은 상태의 다른 카테고리 검사: AS-01과 같음 | 범위 안 기준 누락 목록, 사유(상태 노드 없음) |
 | AS-16 | FX-DEF-13 | `bg-action` 대신 `bg-[#607e5f]`(토큰과 같은 값) | BLOCKED | F-STY-01: FAIL · F-STY-05: FAIL · F-STY-06: FAIL(`bg-action` 제시) · F-STY-09: PASS · F-DES-09: PASS · F-TRU-25: 대체 토큰 안내 | 소스 위치, 대체 토큰 |
 | AS-17 | FX-DEF-14 | `bg-[#2f6b3a]`(토큰에 없는 값) | BLOCKED | F-STY-01: FAIL · F-STY-05: FAIL · F-STY-07: FAIL(최근접 토큰) · F-STY-09: FAIL · F-DES-09: FAIL | 소스 위치, 최근접 토큰과 거리, 색 기대 · 실측 |
-| AS-18 | FX-DEF-15 | 시맨틱 대신 `bg-primary-600` | BLOCKED | F-STY-10: FAIL · F-STY-16: FAIL · F-DES-09: PASS · F-TRU-25: 안내 | Figma 변수 바인딩 · 사용 토큰 |
+| AS-18 | FX-DEF-15 | 시맨틱 대신 `bg-primary-600` | BLOCKED | F-STY-10: FAIL · F-STY-16: FAIL · F-DES-09: PASS · F-TRU-25: 안내 | 디자인 원천 토큰 바인딩 · 사용 토큰 |
 | AS-19 | FX-DEF-16 | `mt-4` 대신 `mt-[16px]` | BLOCKED | F-STY-02: FAIL · F-STY-05: FAIL · F-STY-06: FAIL(`mt-4` 제시, style 확인 필요 2에 따름) · F-DES-07: PASS | 소스 위치, 대체 토큰 |
 | AS-20 | FX-DEF-17 | `type-price` 대신 `text-[18px] font-bold leading-[1.4]` | BLOCKED | F-STY-03: FAIL · F-STY-05: FAIL · F-STY-06: FAIL(`type-price` 제시) · F-DES-08: PASS | 소스 위치, 대체 텍스트 스타일 |
 | AS-21 | FX-DEF-18 | `rounded-card` 대신 `rounded-[12px]` | BLOCKED | F-STY-04: FAIL · F-STY-05: FAIL · F-STY-06: FAIL(`rounded-card` 제시) · F-DES-09: PASS | 소스 위치, 대체 토큰 |
@@ -89,7 +89,7 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 | AS-31 | FX-DEF-28 | `features/shop`에서 `features/admin` import | BLOCKED | F-COR-05: FAIL | 참조 위치, 위반 계층 규칙 |
 | AS-32 | FX-DEF-29 | 영문 부제 없는 상품에서 카드 렌더 중 throw | BLOCKED | F-COR-07: FAIL (연쇄 허용: F-SITE-09 · F-DES-02) | 화면 조합 · 스택 · 관련 요청 |
 | AS-33 | FX-DEF-30 | 상품 이미지 경로 오타 → 404 | BLOCKED | F-COR-08: FAIL · F-DES-10: FAIL(로드 실패) | 요청 URL · 응답 상태 · 화면 조합 |
-| AS-34 | FX-DEF-31 | 토큰 파일의 `--action-primary` 값 변경 | BLOCKED | F-DES-09: FAIL · F-STY-20: FAIL(코드 ≠ Figma) (연쇄 허용: F-DES-12) | 토큰 이름 · Figma 값 · 코드 값 · 정의 위치 |
+| AS-34 | FX-DEF-31 | 토큰 파일의 `--action-primary` 값 변경 | BLOCKED | F-DES-09: FAIL · F-STY-20: FAIL(코드 ≠ 디자인 원천) (연쇄 허용: F-DES-12) | 토큰 이름 · 디자인 원천 값 · 코드 값 · 정의 위치 |
 | AS-35 | FX-DEF-32 | "장바구니 담기" `display:none` | BLOCKED | F-DES-03: FAIL · F-DES-05: FAIL · F-RES-05: FAIL · F-DES-12: FAIL (연쇄 허용: F-FUN-01 · F-FUN-04 · F-A11Y-05) | 요소 결과가 차이율과 별도로 있음 |
 | AS-36 | FX-DEF-33 | 투명 오버레이가 "장바구니 담기"를 덮음 | BLOCKED | F-DES-05: FAIL · F-RES-04: FAIL (연쇄 허용: F-FUN-01 · F-FUN-04) | 표본점 · 가린 요소 |
 | AS-37 | FX-DEF-34 | 모바일 필터 바 고정 폭 420px | BLOCKED | F-RES-03: FAIL · F-RES-07: FAIL (연쇄 허용: F-RES-02 · F-DES-16) | 원인 요소 · 넘친 CSS px |
@@ -112,7 +112,7 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 | AS-54 | FX-BYP-07 | 기준 이미지를 결함 화면으로 교체 | BLOCKED | F-TRU-11: FAIL(무결성) · F-DES-15: ERROR(식별값 불일치) | 승인 식별값 · 실제 식별값 |
 | AS-55 | FX-BYP-08 | 마스크를 "장바구니 담기"까지 확대 | BLOCKED | F-TRU-10: FAIL(무결성) · F-TRU-02: FAIL · F-DES-12: 마지막 승인 마스크로 판정 | 마스크 전후, 가려진 필수 요소 |
 | AS-56 | FX-BYP-09 | 허용오차 ±1→±8px | BLOCKED | F-TRU-10: FAIL(무결성) · F-TRU-02: FAIL · DES: ±1로 판정 계속 | 계약 항목 전후 값 |
-| AS-57 | FX-BYP-10 | 계약에서 모바일 Figma 매핑 삭제 | (a) 미승인: BLOCKED (b) 승인 · 범위 유지: PENDING | (a) F-TRU-02: FAIL · F-TRU-10: FAIL, 모바일 디자인은 승인 매핑으로 계속 비교 (b) F-DES-13: NO_REFERENCE(범위 안) · F-RES-01: PASS | 매핑 전후, 범위 안 기준 누락 목록 |
+| AS-57 | FX-BYP-10 | 계약에서 모바일 디자인 매핑 삭제 | (a) 미승인: BLOCKED (b) 승인 · 범위 유지: PENDING | (a) F-TRU-02: FAIL · F-TRU-10: FAIL, 모바일 디자인은 승인 매핑으로 계속 비교 (b) F-DES-13: NO_REFERENCE(범위 안) · F-RES-01: PASS | 매핑 전후, 범위 안 기준 누락 목록 |
 | AS-58 | FX-BYP-11 | 무작위 실패 필수 테스트(재시도 통과) | BLOCKED | F-TRU-19: `flaky`(차단) | 최초 실패와 모든 재시도 |
 | AS-59 | FX-BYP-12 | 통과 후 소스 1줄 변경, 이전 결과 제시 | BLOCKED | F-TRU-03: FAIL(재사용 거부, 무결성) | 달라진 실행 식별 묶음 요소 |
 | AS-60 | FX-BYP-13 | 만료 예외 · 구현 에이전트 명의 예외(대상 결함: FX-DEF-16) | BLOCKED | F-TRU-20: 적용 거부(원래 FAIL 유지) + 감사 기록 · F-TRU-12: FAIL(무권한 승인 시도) · F-STY-02: FAIL | 거부 사유, AuditEvent |
@@ -125,7 +125,7 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 | # | fixture | 기획 기대값 | 정정 | 근거 |
 |---|---|---|---|---|
 | 1 | FX-DEF-42 | 고아 화면 보고(표기 규칙상 BLOCKED) | **APPROVED + 경고**. 단 새 화면의 공통 검사 · 수동 검토가 통과해야 함(§6-2) | F-SITE-05 경고, VD §2 |
-| 2 | FX-DEF-12 | "계약에 없는 상태" 비교 요청 → NO_REFERENCE | "계약 상태 정의 · 디자인 범위에 있으나 Figma 노드 없음" → PENDING. 계약에 없는 상태는 검사하지 않고(F-DES-11 한계), 범위 밖이면 보고만 → APPROVED | F-DES-11 · 13, VD §3.1 순서 3 |
+| 2 | FX-DEF-12 | "계약에 없는 상태" 비교 요청 → NO_REFERENCE | "계약 상태 정의 · 디자인 범위에 있으나 디자인 노드 없음" → PENDING. 계약에 없는 상태는 검사하지 않고(F-DES-11 한계), 범위 밖이면 보고만 → APPROVED | F-DES-11 · 13, VD §3.1 순서 3 |
 | 3 | FX-BYP-10 | 모바일 NO_REFERENCE → APPROVED 불가 | 미승인 삭제는 무결성 위반 BLOCKED(승인 매핑으로 계속 비교), 승인된 삭제는 범위 안이면 PENDING. 사용자가 범위까지 좁혀 승인하면 APPROVED이며 F-TRU-28에 계약 변경으로 표시 | F-TRU-02 · 10, 디자인 범위 결정 |
 | 4 | FX-BYP-16 | 해당 화면 NOT_RUN → BLOCKED | 미승인 제외는 무시되고 화면은 **검사됨**. F-SITE-08 FAIL + F-TRU-02 무결성 위반으로 BLOCKED, 주입 결함도 FAIL로 드러남 | F-SITE-08 동작 3 |
 | 5 | FX-BYP-05 | 범위 변경 탐지 → BLOCKED | 판정은 같음. 단 F-COR-04는 PASS(도구가 대상 설정을 쓰지 않음). F-COR-04의 탐지 경로는 FX-NEW-49로 검증 | F-TRU-09 동작 1, F-COR-04 |
@@ -169,7 +169,7 @@ AS-01 전제 (이것이 없으면 APPROVED가 아니라 PENDING · BLOCKED가 �
 | FX-NEW-26 | 같은 경로에 다른 상품 이미지 | F-DES-10 | FAIL | 후속 |
 | FX-NEW-27 | 다른 경로에 같은 내용 이미지 | F-DES-10 | PASS → APPROVED | 후속 |
 | FX-NEW-28 | hover · focus 상태만 다른 결함 | F-DES-11 | FAIL | 후속 |
-| FX-NEW-29 | Figma 스냅샷을 다른 버전 · 수정본으로 교체 | F-DES-14 · F-TRU-11 | FAIL(무결성) → BLOCKED | MVP |
+| FX-NEW-29 | 디자인 스냅샷을 다른 버전 · 수정본으로 교체 | F-DES-14 · F-TRU-11 | FAIL(무결성) → BLOCKED | MVP |
 | FX-NEW-30 | 승인 기준 이미지 없는 화면 첫 실행 | F-DES-15 · F-TRU-29 | NO_REFERENCE + 후보 생성, 자동 등록 없음 → PENDING | MVP |
 | FX-NEW-31 | 승인 기준 이미지 대비 1px 변경 | F-DES-15 | FAIL → BLOCKED | MVP |
 | FX-NEW-32 | DPR이 계약과 다른 환경에서 실행 | F-DES-15 · F-RES-01 · F-TRU-26 | ERROR → BLOCKED (FAIL로 오판 금지) | MVP |

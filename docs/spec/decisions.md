@@ -23,6 +23,7 @@ scope: 2단계에서 남은 결정 사항 모음 — 사용자 결정과 채택�
 | 2026-12-16 | 승인 수단을 AI 에이전트가 접근할 수 없게 두는 것을 MVP 필수 운영 조건으로 | functional-spec/trust F-TRU-12 |
 | 2026-12-16 | 로컬 빌드만 공식 판정, 배포 URL은 참고 | functional-spec/trust F-TRU-04 |
 | 2026-12-16 | F-DES-16 · F-A11Y-03 필수, 그 밖의 경고 항목(F-SITE-05 고아 화면 등) · F-STY-20 필수는 초안대로 | functional-spec 각 문서 |
+| 2026-12-17 | 디자인 원천을 Figma로 한정하지 않고 도구별 어댑터 → 공통 형식(디자인 스냅샷)으로 검증. MVP 원천 = Figma · 이미지 · PDF · DTCG 토큰 · 렌더 기준. 토큰은 자동 수집(플러그인 내보내기 결정 대체). 기획 · 명세의 "Figma" 표현을 일반화 | prd, capability-map, functional-spec, rule-catalog, verdict-and-data, acceptance, tech/design-sources |
 | 2026-12-17 | 하드코딩 판정은 명세대로 기본 FAIL(레이아웃 크기 포함). ESLint처럼 사용자가 판정 범위 · 수준을 조정 가능하게 (예: 레이아웃 크기를 경고로), 그 밖의 항목도 가변적으로 | configuration, rule-catalog README · style, verdict-and-data |
 
 ## 2. 제안 (채택) — 기본값
