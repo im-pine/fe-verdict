@@ -7,12 +7,12 @@
 
 ## 현재 상태
 
-기획 단계. 구현 코드는 없다.
+기능 명세 단계. 구현 코드는 없다.
 
 | 단계 | 문서 | 상태 |
 |---|---|---|
-| 1. 기획 | [`docs/planning/`](docs/planning/) | 진행 예정 |
-| 2. 기능 명세 | [`docs/spec/`](docs/spec/) | 대기 |
+| 1. 기획 | [PRD v0.2](docs/planning/prd.md) · [기능 지도](docs/planning/capability-map.md) · [대상 · fixture](docs/planning/target-and-fixtures.md) | 완료 |
+| 2. 기능 명세 | [`docs/spec/`](docs/spec/) | 진행 예정 |
 | 3. 기술 설계 | [`docs/tech/`](docs/tech/) | 대기 |
 | 4. 개발 | — | 대기 |
 
