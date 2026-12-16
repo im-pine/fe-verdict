@@ -137,9 +137,9 @@ scope: 3단계 3-1 — 기능이 요구하는 능력, 능력별 기술 후보, �
 
 | # | 결정 | 선택지 | 추천 (제안) |
 |---|---|---|---|
-| 1 | 구현 언어 · 구성 | A TypeScript 단일 / B Rust + Node / C Python + Node / D Go + Node | A |
-| 2 | Figma 변수 취득 | REST(Enterprise) / 플러그인 내보내기 / 변수 없이 | 플러그인 내보내기 (플랜 확인 필요) |
-| 3 | 격리 실행 | 컨테이너 / 로컬 별도 사용자 · 디렉터리 / 원격 실행 | 컨테이너 |
+| 1 | 구현 언어 · 구성 | A TypeScript 단일 / B Rust + Node / C Python + Node / D Go + Node | A — 사용자 판단용 비교 보고서(PDF) 제출, 결정 대기 |
+| 2 | Figma 변수 취득 | REST(Enterprise) / 플러그인 내보내기 / 변수 없이 | **결정: 플러그인 내보내기** (사용자 결정, 2026-12-16) |
+| 3 | 격리 실행 | 컨테이너 / 로컬 별도 사용자 · 디렉터리 / 원격 실행 | **결정: 컨테이너** (사용자 결정, 2026-12-16) |
 | 4 | 브라우저 엔진 범위 (MVP) | Chromium만 / Chromium + WebKit + Firefox | Chromium만 (캐스케이드 조회가 Chromium 전용, 다중 엔진은 후속 CMP) |
 | 5 | 정적 · 동적 도구 구성과 제공 형태 | `topology.md`에서 비교 | — |
 
