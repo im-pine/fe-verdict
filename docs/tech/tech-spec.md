@@ -79,6 +79,17 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | Figma REST 타입 | `@figma/rest-api-spec` | 제안 | 공식 타입 | — |
 | Figma 플러그인 타입 | `@figma/plugin-typings` | 제안 | 공식 | — |
 
+## 4.1 규칙 설정 (ESLint식, `docs/spec/configuration.md`)
+
+| 항목 | 제안 |
+|---|---|
+| 해석 | `@fe-verdict/schema`에서 계약 YAML → 스키마 검증 → **적용 순서대로 펼친 설정**(기본 → `extends` → `rules` → `style.property_levels` → `overrides`)을 순수 함수로 계산 |
+| 결과 기록 | 결과마다 적용 수준과 출처를 붙임 → 보고서 "기준 완화" 목록 |
+| 경로 일치 | `overrides[].files` glob 일치는 `picomatch` (결정적, 의존성 작음) |
+| 프리셋 | `fe-verdict:recommended` · `strict`는 도구 패키지에 데이터로 포함, 규칙 버전과 함께 버전 관리 |
+| 확인 명령 | `fe-verdict config print` — 펼친 설정 출력 |
+| 추가 라이브러리 | `picomatch` (제안) 외 없음 |
+
 ## 5. 인터페이스 (제안 — 2단계 논리 모델을 옮김)
 
 ```ts
@@ -139,7 +150,7 @@ function judge(input: {
 
 | # | 보완 | 근거 | 반영 위치 |
 |---|---|---|---|
-| 1 | **명세 변경 제안 — 사용자 확인 필요.** 하드코딩 판정의 속성 범위: 디자인 값(색 · 간격 · 글자 크기 · 행간 · 자간 · 반경 · 그림자 · 테두리 두께) = 판정, 레이아웃 치수(`w` · `h` · `max-w` · `grid-cols` …) = 보고만. 현재 명세(`functional-spec/style.md` §2.2, R-STY-02-01)는 width · height 절대 길이를 디자인 값으로 판정함 | S-2: 임의값 179건 중 대다수가 레이아웃 치수 | 기능 명세 STY §2.2 · 규칙 카탈로그 |
+| 1 | 하드코딩 판정의 레이아웃 크기 — **사용자 결정 (2026-12-17): 명세대로 기본 FAIL, `style.property_levels.layout_size`로 경고까지 낮출 수 있음** (PR #25 반영 완료) | S-2: 임의값 179건 중 대다수가 레이아웃 치수 | 반영 완료: configuration · style §2.2 |
 | 2 | 기본 팔레트 예외 목록 (`white` · `black` · `transparent` · `current`) 계약 설정 | S-2: `bg-black/50` 오버레이 | 규칙 카탈로그 STY |
 | 3 | 겹쳐쓰기 허용: 변형(반응형 · 상태) 덮어쓰기 · Tailwind 의도 조합(`transition-*` + `duration-*` 등) · 프레임워크 생성 인라인(`next/image`) | S-3 분류 | 규칙 카탈로그 STY 겹쳐쓰기 |
 | 4 | 계약 `target.runtime`에 단계별 환경 변수 · 보조 서비스 선언 | S-5: `postinstall`이 DB URL 요구, DB 필요 | 판정 · 데이터 모델 Contract |
