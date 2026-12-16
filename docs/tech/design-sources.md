@@ -170,4 +170,7 @@ interface DesignAdapter {
 - Zeplin API · 디자인 토큰: https://zeplin.io/features/design-tokens/ · https://support.zeplin.io/en/articles/5160298-export-design-tokens
 - W3C DTCG 2025.10: https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/
 - PSD 파서: https://github.com/Agamnentzar/ag-psd · https://github.com/webtoon/psd
+- Photoshop 파일 형식 명세(Adobe): https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/
+- Illustrator PDF 호환 저장(Adobe): https://helpx.adobe.com/illustrator/using/saving-artwork.html
+- Webflow 개발자 문서(Data API · 게시 사이트): https://developers.webflow.com/
 - Figma 인증 · 토큰 만료: https://developers.figma.com/docs/rest-api/authentication · Figma 변수 API: https://developers.figma.com/docs/rest-api/variables
