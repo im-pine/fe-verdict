@@ -36,7 +36,8 @@ scope: 2단계 보완 — 규칙 설정 모델 (ESLint식 수준 조정 · 범�
 |---|---|---|
 | 규칙 | `rules.<규칙 ID>.level` | `R-STY-05-01: warn` |
 | 규칙 묶음 | `rules.<규칙 ID 접두>*.level` | `R-A11Y-*: warn` (와일드카드는 접두 일치만) |
-| 속성군 · 하위 범위 | `rules.<ID>.params.<이름>.level` | R-STY-02-01의 `layout_size`(width · height · min/max) = `warn`, `spacing`(padding · margin · gap · inset) = `error` |
+| 속성군 (규칙을 가로질러) | `style.property_levels.<속성군>` | `layout_size: warn` → width · height(min/max) 위반은 **어느 STY 규칙에서 나왔든**(R-STY-02-01 · 02-02 · 02-03 · 05-01 …) 경고 |
+| 규칙 안 하위 범위 | `rules.<ID>.params.<이름>.level` | 한 규칙에만 적용할 때 (예: 디자인 일치 규칙의 위치 · 크기 항목) |
 | 판정 대상 속성 | `style.design_properties` (기존) | 속성군에 속성 추가 · 제거 |
 | 면제 값 | `tokens.exemptions.<속성군>` (기존) | `100%` · `1px` |
 | 경로 · 화면 덮어쓰기 | `overrides[]` — `files`(glob) 또는 `routes` + 위 항목 | `src/app/admin/**`는 `R-STY-*: warn` |
@@ -48,30 +49,32 @@ scope: 2단계 보완 — 규칙 설정 모델 (ESLint식 수준 조정 · 범�
 1. 규칙 카탈로그 기본값
 2. `extends` 프리셋 (나열 순서)
 3. 계약 `rules`
-4. `overrides[]` — 나열 순서, 더 뒤의 항목이 이김 (ESLint flat config와 같음)
+4. `style.property_levels` — 해당 속성군 위반 결과에만, 규칙 수준을 덮음
+5. `overrides[]` — 나열 순서, 더 뒤의 항목이 이김 (ESLint flat config와 같음)
 
+- 한 위치가 여러 규칙에 걸려 1건으로 합쳐질 때(style.md: `px-[18px]` = R-STY-02-01 + R-STY-05-01)는 **합친 규칙들의 적용 수준 중 가장 높은 것**을 쓴다. 그래서 속성군 수준은 규칙을 가로질러 걸어야 의도대로 낮아진다
 - 결과마다 **실제로 적용된 수준과 그 출처**(기본 · 프리셋 · 계약 · override 번호)를 기록한다 (F-TRU-26 실행 환경과 함께)
 - 없는 규칙 ID · 없는 파라미터 · 잘못된 값은 계약 무효 → 입력 무결성 위반(BLOCKED)
 
 ## 4. 레이아웃 크기 예 (이번 결정)
 
-R-STY-02-01(유틸리티 임의값의 절대 길이)에 속성 하위 범위 파라미터를 둔다.
+STY 규칙의 위반은 속성군(functional-spec/style.md §2.2)으로 분류된다. 간격 · 크기 속성군을 둘로 나눠 수준을 따로 둘 수 있게 한다.
 
-| 하위 범위 | 속성 | 기본 수준 |
+| 속성군 | 속성 | 기본 수준 |
 |---|---|---|
+| `color` | 색 관련 (§2.2) | `error` |
 | `spacing` | padding · margin · gap · inset | `error` |
 | `layout_size` | width · height (min/max 포함) | `error` (명세대로) |
+| `typography` | font-family · size · weight · line-height · letter-spacing | `error` |
+| `decoration` | radius · shadow · border/outline width · opacity · z-index | `error` |
 
 레이아웃 크기 토큰을 만들지 않을 프로젝트의 계약:
 
 ```yaml
-rules:
-  R-STY-02-01:
-    params:
-      layout_size: { level: warn }   # 승인 기록 필요, 보고서 "기준 완화"에 표시
+style:
+  property_levels:
+    layout_size: warn   # R-STY-02-01 · 02-02 · 02-03 · 05-01 등 width/height 위반 전부 경고. 승인 기록 필요, "기준 완화"에 표시
 ```
-
-같은 하위 범위 구분은 색 · 타이포그래피 · 장식 규칙(R-STY-01 · 03 · 04)에도 둔다 (제안).
 
 ## 5. 설정 파일 (제안)
 
