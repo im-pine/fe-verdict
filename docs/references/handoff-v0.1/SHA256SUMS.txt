@@ -1,0 +1,6 @@
+3ab01a738ad19c85fdfd435bdbe329a8e1d4fc36f39ea7a1dad674cf997d606f  README.md
+1db1edefa3289bc2ae7212e471254d394487874e90874ba58480eb17b1a2d56a  reports/AI_웹_프론트엔드_검증도구_PRD_v0.1.md
+9557f864cb65149d90f9c2b39ee565d873fbc35c79aa3c6967c052ce1dea5b29  reports/웹 결과물 검증 기준 설계.md
+da292263f8dca4bc62db93ab3082c189383b840b48135cdf239be612adfce491  research_notes/웹 결과물 검증 기준 설계/dynamic.md
+282f41461da71f15324ceeea11b7067da379bbc1de0118cf0d597dddb830fed5  research_notes/웹 결과물 검증 기준 설계/static.md
+16eb81d12ae81ceab85880c5c9661a816f3a6b9321e0b3c1788b5273afd38c1d  research_notes/웹 결과물 검증 기준 설계/visual.md
