@@ -12,7 +12,7 @@
 | 단계 | 문서 | 상태 |
 |---|---|---|
 | 1. 기획 | [PRD v0.2](docs/planning/prd.md) · [기능 지도](docs/planning/capability-map.md) · [대상 · fixture](docs/planning/target-and-fixtures.md) | 완료 |
-| 2. 기능 명세 | [기능명세서](docs/spec/functional-spec/README.md) · [판정 · 데이터 모델](docs/spec/verdict-and-data.md) · [규칙 카탈로그](docs/spec/rule-catalog/README.md) · [인수 시나리오](docs/spec/acceptance.md) · [결정 · 제안 모음](docs/spec/decisions.md) | 완료 (제안 항목은 승인 대기) |
+| 2. 기능 명세 | [기능명세서](docs/spec/functional-spec/README.md) · [판정 · 데이터 모델](docs/spec/verdict-and-data.md) · [규칙 카탈로그](docs/spec/rule-catalog/README.md) · [인수 시나리오](docs/spec/acceptance.md) · [결정 · 제안 모음](docs/spec/decisions.md) | 완료 (제안 항목 채택, 2026-12-16) |
 | 3. 기술 설계 | [`docs/tech/`](docs/tech/) | 대기 |
 | 4. 개발 | — | 대기 |
 
