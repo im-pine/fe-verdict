@@ -31,7 +31,7 @@ scope: 3단계 보완 — 여러 디자인 도구의 산출물을 공통 형식(
 | 3 | **Penpot** (오픈소스) | 자체 형식, 내보내기 파일 | RPC API + **만료 없음 선택 가능한 개인 토큰**, 렌더 내보내기 서비스, 자체 호스팅 가능 | 토큰 1회 | ◎ | L4 (**DTCG 토큰 기본 지원**) |
 | 4 | **Adobe XD** | `.xd` = ZIP + JSON (비공개 구조) | 공식 형식 문서 없음. XD 플러그인(UXP) 내보내기 · Zeplin 경유 | — | △ | L2~L3 (경로에 따라) |
 | 5 | **Framer** | 클라우드 프로젝트 (디자인이 곧 사이트) | **Server API**(`framer-api`, API 키) 노드 조회 + **게시된 페이지 렌더** | API 키 1회 | ◎ | R (렌더 기준) + L3 |
-| 6 | **Webflow** | 클라우드 프로젝트 (디자인이 곧 사이트) | 게시 · 스테이징 URL 렌더, Data API | 토큰 1회 | ◎ | R |
+| 6 | **Webflow** | 클라우드 프로젝트 (디자인이 곧 사이트) | 게시 · 스테이징 URL 렌더 (Data API 활용 범위는 미확인 — §10) | 공개 URL이면 없음 | ◎ | R |
 | 7 | **Photoshop** | `.psd` · `.psb` (공개된 바이너리 명세) | 파서(`ag-psd` · `@webtoon/psd`)로 레이어 · 경계 · 문자열 · 일부 효과 · 합성 이미지 | 파일 접근만 | ○ | L2 (텍스트 스타일 · 일부 효과 불완전) |
 | 8 | **Illustrator** | `.ai` (PDF 호환) | 직접 해석 어려움 → 내보낸 SVG · PDF | — | △ (내보내기 필요) | L1~L2 |
 | 9 | **Zeplin** (전달 도구) | Figma · Sketch · XD에서 내보낸 화면 | REST API: 화면 · 레이어 · 색 · 텍스트 스타일 · 간격 · **디자인 토큰 엔드포인트** | 로그인 · 토큰 1회 | ◎ | L3~L4 (스타일에 연결 안 된 값은 토큰에 없음) |
@@ -118,7 +118,7 @@ scope: 3단계 보완 — 여러 디자인 도구의 산출물을 공통 형식(
 | 내보내기 필요 (XD · Illustrator · Affinity 원본) | — | 내보낸 SVG · PDF · PNG를 경로로 | 디자인이 바뀔 때 다시 내보내기 (유일한 수작업 — Zeplin 연결이 있으면 그쪽으로 자동화 가능) |
 
 - 인증 정보는 운영체제 키체인, 컨테이너에는 넣지 않음 (기존 신뢰 경계). 디자인 수집은 호스트에서, 검증 실행은 컨테이너에서
-- 기존 "Figma 변수 = 플러그인 내보내기" 결정은 매 변경마다 수작업이 생겨 이 원칙과 맞지 않음 → **토큰은 DTCG 파일 · 원천 API로 자동 수집**으로 대체 제안 (§9)
+- 기존 "Figma 변수 = 플러그인 내보내기" 결정은 매 변경마다 수작업이 생겨 이 원칙과 맞지 않음 → **토큰은 DTCG 파일 · 원천 API로 자동 수집**으로 대체 (사용자 결정, 2026-12-17, §9)
 
 ## 8. 구현 단위 (테크스펙 반영 예정)
 
@@ -157,6 +157,8 @@ interface DesignAdapter {
 - Framer Server API가 노드 기하 · 스타일을 어디까지 주는지 (베타 · 요금 상태 포함)
 - Penpot의 토큰 API 공개 여부 (문서상 "곧 제공" · "단기 계획")
 - XD `.xd` 내부 JSON을 직접 읽을 수 있는지 (공식 문서 없음, 유지보수 모드)
+- Webflow Data API로 디자인 정보를 얻을 수 있는지 (현재는 게시 URL 렌더만 전제)
+- PSD 대안 파서 `@webtoon/psd`의 지원 범위
 
 ## 출처
 
@@ -167,5 +169,5 @@ interface DesignAdapter {
 - Adobe XD 유지보수 모드: https://helpx.adobe.com/xd/desktop/introduction/faq.html
 - Zeplin API · 디자인 토큰: https://zeplin.io/features/design-tokens/ · https://support.zeplin.io/en/articles/5160298-export-design-tokens
 - W3C DTCG 2025.10: https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/
-- PSD 파서: https://github.com/Agamnentzar/ag-psd
+- PSD 파서: https://github.com/Agamnentzar/ag-psd · https://github.com/webtoon/psd
 - Figma 인증 · 토큰 만료: https://developers.figma.com/docs/rest-api/authentication · Figma 변수 API: https://developers.figma.com/docs/rest-api/variables
