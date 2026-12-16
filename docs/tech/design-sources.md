@@ -44,7 +44,7 @@ scope: 3단계 보완 — 여러 디자인 도구의 산출물을 공통 형식(
 
 | 원천 | 어댑터 | 공통 형식 | 검증 |
 |---|---|---|---|
-| Figma · Penpot · Framer · Zeplin · Webflow API | **API 어댑터** (인증은 키체인, 1회) | **디자인 스냅샷 (DSN)**: 화면 · 요소 트리 · 스타일 · 글자 · 이미지 · 토큰 참조 · 능력 표시 · 출처 · 버전 · 해시 | DES 규칙 (위치 · 크기 · 색 · 글자 · 이미지) |
+| Figma · Penpot · Framer · Zeplin API | **API 어댑터** (인증은 키체인, 1회) | **디자인 스냅샷 (DSN)**: 화면 · 요소 트리 · 스타일 · 글자 · 이미지 · 토큰 참조 · 능력 표시 · 출처 · 버전 · 해시 | DES 규칙 (위치 · 크기 · 색 · 글자 · 이미지) |
 | `.sketch` · `.psd` · `.xd` · SVG · PNG · PDF | **파일 어댑터** (경로 · 링크만) | ↑ | STY 규칙 (토큰 대조) |
 | DTCG 토큰 파일 | **토큰 어댑터** | DSN의 `tokens` | 판정 코어 |
 | Framer · Webflow 게시 URL · HTML 시안 | **렌더 어댑터** (도구의 렌더 엔진 재사용) | ↑ | ↑ |
@@ -112,7 +112,7 @@ scope: 3단계 보완 — 여러 디자인 도구의 산출물을 공통 형식(
 
 | 원천 종류 | 처음 한 번 | 매 실행 | 사람이 할 일 |
 |---|---|---|---|
-| API (Figma · Penpot · Framer · Zeplin · Webflow) | `fe-verdict connect <도구>` (로그인 또는 키, 키체인 저장) | 계약의 링크로 자동 수집 · 변경 감지 | 디자인이 **바뀌었을 때만** 승인 1회 |
+| API (Figma · Penpot · Framer · Zeplin) | `fe-verdict connect <도구>` (로그인 또는 키, 키체인 저장) | 계약의 링크로 자동 수집 · 변경 감지 | 디자인이 **바뀌었을 때만** 승인 1회 |
 | 열린 파일 (Sketch · PSD · DTCG · PNG · PDF) | 없음 | 계약의 경로 · 공유 드라이브 · 저장소에서 자동 수집 | 같음 |
 | 렌더 기준 (Framer · Webflow 게시 URL · HTML 시안) | 없음 (비공개면 연결 1회) | 자동 렌더 | 같음 |
 | 내보내기 필요 (XD · Illustrator · Affinity 원본) | — | 내보낸 SVG · PDF · PNG를 경로로 | 디자인이 바뀔 때 다시 내보내기 (유일한 수작업 — Zeplin 연결이 있으면 그쪽으로 자동화 가능) |

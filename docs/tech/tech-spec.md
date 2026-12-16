@@ -18,7 +18,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | 제공 형태 (MVP) | CLI + 기계 판독 결과 + 사람용 보고(HTML) |
 | 승인 수단 | 서명 (키는 AI 에이전트 실행 환경 밖) |
 | 브라우저 | Chromium만 (MVP) |
-| Figma 변수 | 도구가 제공하는 Figma 플러그인으로 내보내기 → 승인된 스냅샷 |
+| 디자인 원천 | 어댑터 → 공통 형식(디자인 스냅샷). MVP 어댑터 = Figma · 이미지/PDF 시안 · DTCG 토큰 파일 · 렌더 기준(웹 시안 URL). 토큰은 자동 수집 (2026-12-17, 플러그인 내보내기 결정 대체 — `design-sources.md`) |
 | 격리 | 컨테이너 |
 
 ## 2. 런타임 · 저장소 기반 (제안)
@@ -44,8 +44,8 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | `@fe-verdict/engine-static` | 소스 · 라우트 해석 (대상 코드 실행 없음) | 호스트 | 소스 파서 |
 | `@fe-verdict/engine-target` | 설치 · 빌드 · 타입 · lint · **스타일 해석(대상 Tailwind)** · 서버 실행 | 컨테이너 | 대상 의존성(동적 로드) |
 | `@fe-verdict/engine-render` | 브라우저 실측 · 캐스케이드 · 접근성 · 캡처 · 이미지 비교 · 링크 탐색 | 컨테이너 | Playwright · axe-core · 이미지 비교 |
-| `@fe-verdict/figma` | Figma REST(노드 · 이미지) · 스냅샷 고정 · 변수 스냅샷 읽기 | 호스트 | fetch |
-| `@fe-verdict/figma-plugin` | Figma 변수 내보내기 플러그인 (별도 배포) | Figma | 플러그인 API 타입 |
+| `@fe-verdict/design-core` | 어댑터 인터페이스 · 정규화(단위 · 색 · 글자 · 좌표) · 능력 계산 · 해시 · 변경 감지 | 호스트 | `schema` |
+| `@fe-verdict/adapter-figma` · `-image` · `-dtcg` · `-render` (MVP) | 원천별 수집 · 디자인 스냅샷 변환. 렌더 어댑터는 `engine-render` 재사용 | 호스트 (렌더는 컨테이너) | fetch · `pdfjs-dist` · DTCG 파서 |
 | `@fe-verdict/report` | 기계 판독 결과 · HTML 보고 생성 · 마스킹 | 호스트 | 템플릿 |
 | `@fe-verdict/cli` | 명령 진입점 (`verify` · `approve` · `snapshot` · `report` …) | 호스트 | CLI 라이브러리 |
 | `container/` | 실행 이미지 정의 (Node · Chromium · 글꼴 · locale · 시간대) | — | — |
@@ -77,7 +77,9 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | 컨테이너 제어 | Docker CLI 하위 프로세스 | S-5 확인 | 의존성 없음. 실행 이미지 `mcr.microsoft.com/playwright` 고정 태그 + `fonts-noto-cjk` | `dockerode` |
 | HTML 보고 | `preact` + `preact-render-to-string` (정적 생성) + 작은 클라이언트 스크립트 | 제안 | 같은 언어 · 타입 공유, 작음 | 템플릿 문자열 |
 | Figma REST 타입 | `@figma/rest-api-spec` | 제안 | 공식 타입 | — |
-| Figma 플러그인 타입 | `@figma/plugin-typings` | 제안 | 공식 | — |
+| PDF 시안 | `pdfjs-dist` | 제안 | PDF 페이지를 래스터로 (L1 원천) | Chromium 렌더 |
+| DTCG 토큰 | 자체 파서 (DTCG 2025.10 스키마) + `zod` | 제안 | 형식이 단순 · 안정판 | `style-dictionary` |
+| 원천 인증 정보 | 운영체제 키체인 (`security` CLI · Windows/Linux 대응은 후속) | 제안 | Figma 로그인 · 토큰 저장 | 파일(권한 600) |
 
 ## 4.1 규칙 설정 (ESLint식, `docs/spec/configuration.md`)
 
@@ -144,7 +146,8 @@ function judge(input: {
 | ~~§4 캐스케이드~~ | 완료 → `spikes/s3-cascade.md` | S-3 |
 | ~~§4 컨테이너~~ | 완료 → `spikes/s5-container.md` (네트워크 차단 · 아키텍처 간 픽셀은 미확인) | S-5 |
 | §4 이미지 비교 · 허용오차 | Figma 노드 ↔ 실측 | S-1 (Figma 토큰 필요) |
-| 변수 스냅샷 형식 | 플러그인 내보내기 | S-4 (Figma 파일 접근 필요) |
+| Figma 어댑터 · 연결 방식 | Figma REST 실측 · Free 플랜의 변수 참조 대조 · OAuth 로그인(PKCE 가능 여부) | S-1 (Figma 접근 필요) |
+| 그 밖 원천 | `design-sources.md` §10의 미확인 8개 (MVP 밖 원천은 해당 단계에서) | — |
 
 ## 9. 스파이크에서 나온 명세 보완 (2단계 문서에 반영할 것)
 
