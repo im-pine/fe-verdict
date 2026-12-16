@@ -1,0 +1,12 @@
+<div style="font:13px sans-serif;padding:12px">
+  <p id="s">준비 중…</p>
+  <button id="d" disabled>JSON 내려받기</button> <button onclick="parent.postMessage({pluginMessage:'close'},'*')">닫기</button>
+</div>
+<script>
+onmessage = (e) => {
+  const m = e.data.pluginMessage; if (!m) return;
+  document.getElementById("s").textContent = `컬렉션 ${m.collections}개 · 변수 ${m.count}개`;
+  const b = document.getElementById("d"); b.disabled = false;
+  b.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([m.json], { type: "application/json" })); a.download = "figma-variables.json"; a.click(); };
+};
+</script>
