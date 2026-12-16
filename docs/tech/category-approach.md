@@ -17,7 +17,7 @@ scope: 3단계 3-1 — 기능이 요구하는 능력, 능력별 기술 후보, �
 | 가장 큰 제약 | ① 대상의 스타일 해석(Tailwind 클래스 → CSS), 타입 검사, lint는 **대상 쪽 도구(JavaScript 런타임)** 로만 정확히 재현됨 ② 덮어써진 선언 · 일치 규칙은 **브라우저 개발자 프로토콜(Chromium CDP)** 로만 직접 얻음 ③ **Figma 변수 REST API는 Enterprise 플랜 전용** |
 | 언어 후보 | TypeScript(Node) · Rust · Go · Python · Swift/C 계열 — §4 |
 | 추천 (제안) | **TypeScript(Node) 단일 코어**로 시작. 성능 병목(이미지 비교 등)만 나중에 네이티브 모듈로 교체 가능하게 경계를 둠 |
-| 결정 (사용자, 2026-12-16) | 구현 언어 TypeScript(Node) 단일 · Figma 변수 = 플러그인 내보내기 · 격리 = 컨테이너 · 브라우저 = Chromium만(MVP) (§7) |
+| 결정 (사용자, 2026-12-16) | 구현 언어 TypeScript(Node) 단일 · Figma 변수 = ~~플러그인 내보내기~~ → 자동 수집으로 대체(2026-12-17, design-sources §9) · 격리 = 컨테이너 · 브라우저 = Chromium만(MVP) (§7) |
 
 ## 1. 평가 기준
 
@@ -75,7 +75,7 @@ scope: 3단계 3-1 — 기능이 요구하는 능력, 능력별 기술 후보, �
 | C-05 캐스케이드 | **CDP `CSS.getMatchedStylesForNode`** (일치 규칙 · 상속 · 선언별 상태 · 원본 위치) / 자체 캐스케이드 계산 | 브라우저가 실제 적용한 결과를 그대로 얻음 | Chromium 전용 | CDP. 무효 선언 판정은 Chromium 기준으로 MVP 한정 |
 | C-06 접근성 | **axe-core**(페이지 안에서 실행) + CDP Accessibility 트리 / Playwright 접근성 스냅샷 | 사실상 표준 규칙 세트, "판단 불가(incomplete)" 구분 | JavaScript 라이브러리 | axe-core 고정 버전 + 대비 · 타깃 크기는 자체 계산(판정 근거 기록) |
 | C-07 이미지 비교 | pixelmatch(JS) / odiff(네이티브) / 자체 구현 | 단순 · 결정적 | 큰 이미지 성능 | 처음엔 pixelmatch, 병목이면 네이티브로 교체 |
-| C-08 Figma | REST `GET /files` · `/nodes` · `/images` / **변수: REST(Enterprise 전용)** · Figma 플러그인 내보내기 · Figma MCP 서버 | REST는 노드 기하 · 스타일 · 버전 고정 가능 | **변수 REST API는 Enterprise Full 좌석만** · MCP는 AI 에이전트용 경로라 도구 입력으로 부적합 | 노드: REST. 변수: **결정: 플러그인 내보내기** (§6) |
+| C-08 Figma | REST `GET /files` · `/nodes` · `/images` / **변수: REST(Enterprise 전용)** · Figma 플러그인 내보내기 · Figma MCP 서버 | REST는 노드 기하 · 스타일 · 버전 고정 가능 | **변수 REST API는 Enterprise Full 좌석만** · MCP는 AI 에이전트용 경로라 도구 입력으로 부적합 | 노드: REST. 변수: ~~플러그인 내보내기~~ → 자동 수집 (2026-12-17, design-sources) |
 | C-09 탐색 | 대상 라우팅 규칙 해석(C-01) + 브라우저 링크 수집(C-04) + 사이트맵 XML 파싱 | 기존 능력 재사용 | 프레임워크별 규칙 구현 필요 | 첫 대상 방식(파일 기반 라우팅)만 MVP |
 | C-10 격리 | **컨테이너(Docker 등)** / macOS 샌드박스 / 별도 사용자 · 디렉터리 / 원격 실행 | 컨테이너: 자원 · 네트워크 제한, 재현 환경(글꼴 · 브라우저 버전 고정) | Docker 설치 필요, macOS에서는 가상 머신 위 | 컨테이너 — 렌더 환경 고정(글꼴 · DPR)에도 유리 |
 | C-11 판정 | 언어 무관 (순수 함수 · 해시 · 스키마 검증) | — | — | 코어 언어로 구현 |
@@ -133,14 +133,14 @@ scope: 3단계 3-1 — 기능이 요구하는 능력, 능력별 기술 후보, �
 | Figma MCP 서버 | Dev · Full 좌석, 호출 한도 | △ | AI 에이전트용 경로. 도구 입력 원천으로는 부적합 |
 | 변수 없이 진행 | — | — | F-STY-20 · 10은 NO_REFERENCE. 하드코딩 판정(코드 토큰 기준)은 영향 없음 |
 
-**결정 (사용자, 2026-12-16): 플러그인 내보내기 → 승인된 스냅샷 파일**. 어떤 플랜에서도 동작하고, "승인된 기준" 원칙과 맞는다. Enterprise라면 REST로 자동화.
+~~결정 (사용자, 2026-12-16): 플러그인 내보내기 → 승인된 스냅샷 파일~~ → **대체 (사용자 결정, 2026-12-17)**: 디자인이 바뀔 때마다 수작업이 생겨 사용성 원칙(매 실행 별도 작업 없음)과 맞지 않음. 토큰은 DTCG 파일 · 원천 API로 자동 수집하고, Figma Free 플랜은 요소에 적용된 값으로 대조 ([`design-sources.md`](design-sources.md)).
 
 ## 7. 결정
 
 | # | 결정 | 선택지 | 결과 |
 |---|---|---|---|
 | 1 | 구현 언어 · 구성 | A TypeScript 단일 / B Rust + Node / C Python + Node / D Go + Node | **결정: A TypeScript 단일** (사용자 결정, 2026-12-16 — 언어별 비교 검토 후 "이대로 하자") |
-| 2 | Figma 변수 취득 | REST(Enterprise) / 플러그인 내보내기 / 변수 없이 | **결정: 플러그인 내보내기** (사용자 결정, 2026-12-16) |
+| 2 | Figma 변수 취득 | REST(Enterprise) / 플러그인 내보내기 / 변수 없이 | ~~플러그인 내보내기 (2026-12-16)~~ → **대체: 토큰은 DTCG 파일 · 원천 API로 자동 수집** (사용자 결정, 2026-12-17, [`design-sources.md`](design-sources.md) §9) |
 | 3 | 격리 실행 | 컨테이너 / 로컬 별도 사용자 · 디렉터리 / 원격 실행 | **결정: 컨테이너** (사용자 결정, 2026-12-16) |
 | 4 | 브라우저 엔진 범위 (MVP) | Chromium만 / Chromium + WebKit + Firefox | **결정: Chromium만** (사용자 결정, 2026-12-16. 캐스케이드 조회가 Chromium 전용, 다중 엔진은 후속 CMP) |
 | 5 | 정적 · 동적 도구 구성과 제공 형태 | `topology.md` (PR #23) | **결정: T3 코어 + 엔진 · CLI + 기계 판독 결과** (사용자 결정, 2026-12-16 — 비교 보고서 검토 후 "이대로 하자". 비교 · 상세 기록은 `topology.md`) |
