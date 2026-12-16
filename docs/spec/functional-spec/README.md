@@ -8,6 +8,7 @@ scope: 기능명세서 목차 · 집계 · 공통 약속 · 남은 확인 사항
 
 > "무엇을" 검증하는지 기능 단위로 정한다. 언어 · 라이브러리 · 제공 형태 · 파일 형식은 정하지 않는다(3단계).
 > 상태 · 판정 · 기존 부채 · 데이터 모델은 [`../verdict-and-data.md`](../verdict-and-data.md)를 따른다.
+> **디자인 원천** = 승인된 디자인을 제공하는 곳. 디자인 원천 4종(MVP): Figma · 이미지/PDF 시안 · DTCG 토큰 파일 · 렌더 기준(웹 시안 URL — Framer · Webflow · HTML 시안), 그 밖은 후속. 원천마다 다른 데이터를 공통 형식인 **디자인 스냅샷**으로 바꿔 검증한다. 원천이 주지 않는 정보가 필요한 규칙은 NO_REFERENCE (사용자 결정 2026-12-17, 원천별 추출은 [`../../tech/design-sources.md`](../../tech/design-sources.md)). 첫 대상의 원천은 Figma다
 
 ## 1. 목차와 집계
 
@@ -28,7 +29,7 @@ scope: 기능명세서 목차 · 집계 · 공통 약속 · 남은 확인 사항
 
 | 결정 | 반영 위치 |
 |---|---|
-| Figma 매핑이 없는 화면은 계약의 디자인 범위(`contract.design.scope`)로 구분. 범위 안 NO_REFERENCE만 판정을 막고, 범위 밖은 보고만 | F-DES-13, F-SITE-09, verdict-and-data §3.1 |
+| 디자인 매핑이 없는 화면은 계약의 디자인 범위(`contract.design.scope`)로 구분. 범위 안 NO_REFERENCE만 판정을 막고, 범위 밖은 보고만 | F-DES-13, F-SITE-09, verdict-and-data §3.1 |
 | 승인 수단을 AI 에이전트가 접근할 수 없는 곳에 두는 것을 MVP 필수 운영 조건으로 | F-TRU-12 |
 | 로컬 빌드만 공식 판정, 배포 URL 검사는 참고 결과 | F-TRU-04 |
 | F-DES-16 레이아웃 의도 · F-A11Y-03 제목 · 랜드마크 구조를 필수로. 나머지 경고 항목과 F-STY-20(필수)은 초안대로 | 각 항목 "차단 수준" |
