@@ -39,7 +39,7 @@ scope: 2단계 보완 — 규칙 설정 모델 (ESLint식 수준 조정 · 범�
 | 속성군 (규칙을 가로질러) | `style.property_levels.<속성군>` | `layout_size: warn` → width · height(min/max) 위반은 **어느 STY 규칙에서 나왔든**(R-STY-02-01 · 02-02 · 02-03 · 05-01 …) 경고 |
 | 규칙 안 하위 범위 | `rules.<ID>.params.<이름>.level` | 한 규칙에만 적용할 때 (예: 디자인 일치 규칙의 위치 · 크기 항목) |
 | 판정 대상 속성 | `style.design_properties` (기존) | 속성군에 속성 추가 · 제거 |
-| 면제 값 | `tokens.exemptions.<속성군>` (기존) | `100%` · `1px` |
+| 면제 값 | `tokens.exemptions.<속성군>` (기존 — `layout_size`는 `spacing` 목록을 함께 씀) | `100%` · `1px` |
 | 경로 · 화면 덮어쓰기 | `overrides[]` — `files`(glob) 또는 `routes` + 위 항목 | `src/app/admin/**`는 `R-STY-*: warn` |
 | 허용오차 · 파라미터 | `rules.<ID>.params` (기존) | 위치 허용오차 1px → 2px |
 | 프리셋 | `extends` | `fe-verdict:recommended`(기본 = 명세 기본값), `fe-verdict:strict`(경고까지 필수) |
@@ -90,7 +90,8 @@ style:
 | 문서 | 변경 |
 |---|---|
 | `rule-catalog/README.md` §4 | "필수 규칙은 끌 수 없다" → §2의 `off` 조건, `overrides` · `extends` · 하위 범위 수준 추가 (이 문서를 참조) |
-| `rule-catalog/style.md` R-STY-02-01 | 파라미터에 `spacing` · `layout_size` 하위 범위와 수준 추가 |
+| `functional-spec/style.md` §2.2 | 간격 · 크기 속성군을 `spacing` · `layout_size`로 나눔 |
+| `rule-catalog/style.md` | R-STY-02-01~03에 속성군(`style.property_levels`) 수준 조정 표기, 합쳐진 위반의 수준 규칙 |
 | `verdict-and-data.md` Contract · Result | Contract에 `extends` · `overrides`, Result에 "적용 수준 · 출처" |
 | `decisions.md` §1 | 사용자 결정 추가 |
 | 보고 (F-TRU-24) | "기준 완화" 목록 — 기능 명세 반영은 테크스펙 보고 형식에서 (후속) |

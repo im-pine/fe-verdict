@@ -52,7 +52,7 @@ scope: 규칙 계약 형식 · 규칙 ID 체계 · 버전 · 계약에서의 선
 |---|---|
 | `contract.rules` | 실행할 규칙 ID 목록과 규칙 버전. 기본이 필수인 규칙을 끄려면(`off`) 승인 기록과 사유가 필요하고 보고서 "기준 완화"에 표시된다. 입력 무결성 · 신뢰 규칙(F-TRU 필수)은 끌 수 없다 (둘 다 제안). 미충족 결과에는 예외(waiver)나 사유를 붙인 NOT_APPLICABLE 승인도 쓸 수 있다 ([`../configuration.md`](../configuration.md) §2) |
 | `contract.rules.<ID>.level` | 차단 수준 조정. 경고 → 필수로 올리는 것은 자유, 필수 → 경고로 내리는 것은 사용자 승인 기록이 필요하다. 입력 무결성 · 신뢰 규칙(F-TRU 필수)은 낮출 수 없다 (제안, [`../configuration.md`](../configuration.md) §2) |
-| `contract.rules.<ID>.params` | 파라미터 값. 기본값과 다르면 승인 기록에 남는다. 속성군 같은 하위 범위는 범위별 수준(`params.<이름>.level`)을 가질 수 있다 |
+| `contract.rules.<ID>.params` | 파라미터 값. 기본값과 다르면 승인 기록에 남는다. 한 규칙 안의 하위 범위는 `params.<이름>.level`로 수준을 가질 수 있다. 스타일 속성군 수준은 규칙을 가로지르는 `style.property_levels`로 둔다 (configuration §3) |
 | `contract.extends` · `contract.overrides[]` | 프리셋 상속, 경로(glob) · 화면 단위 덮어쓰기. 적용 순서와 출처 기록은 [`../configuration.md`](../configuration.md) §3 |
 | 선택 규칙 | `contract.rules`에 넣었을 때만 예상 검사 목록에 들어간다 (예: F-STY-17) |
 
