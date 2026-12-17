@@ -67,7 +67,7 @@ body{font:14px/1.5 system-ui,"Apple SD Gothic Neo",sans-serif;margin:24px;color:
 h1{margin:0 0 4px}h2{border-bottom:2px solid #1d2330;padding-bottom:2px;margin-top:28px}
 .verdict{display:inline-block;padding:6px 14px;border-radius:6px;color:#fff;font-weight:700;font-size:20px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border-bottom:1px solid #e3e6ec;padding:4px 6px;text-align:left;vertical-align:top}
-th{background:#f4f6fa}.unit{max-width:260px;word-break:break-all}.v{font-family:ui-monospace,monospace;font-size:11.5px;max-width:240px;word-break:break-all}
+th{background:#f4f6fa}td code{white-space:nowrap}.unit{max-width:260px;word-break:break-all}.v{font-family:ui-monospace,monospace;font-size:11.5px;max-width:240px;word-break:break-all}
 .s-FAIL td:first-child,.s-ERROR td:first-child,.s-NOT_RUN td:first-child{color:#c92a2a;font-weight:700}
 .s-NO_REFERENCE td:first-child,.s-REVIEW_REQUIRED td:first-child{color:#e67700;font-weight:700}
 .tag{background:#e9ecef;border-radius:3px;padding:0 4px;font-size:11px;color:#495057}
