@@ -14,7 +14,7 @@ const C = {
   heading: "#4d3121",
   body: "#684432",
   caption: "#805940",
-  badgeBg: "#dce4db",
+  action: "#607e5f",
 };
 
 function pixels(w: number, h: number, rgb: Rgb) {
@@ -104,12 +104,37 @@ const group = (name: string, children: Layer[]): Layer => ({ name, opened: true,
 export function productsDesign(variant: "design" | "impl") {
   const v =
     variant === "design"
-      ? { rowGap: 56, cardH: 404.5, chipH: [41, 43, 43, 43, 43], cardW: 300.5, colGap: 26, footerY: 1816.5 }
-      : { rowGap: 48, cardH: 400, chipH: [40, 40, 40, 40, 40], cardW: 302, colGap: 24, footerY: 1760.5 };
-  const chipX = [80, 149, 242, 328, 428];
-  const chipW = [57, 81, 74, 88, 103];
+      ? // Figma 기준값 (S-1)
+        {
+          rowGap: 56,
+          cardH: 404.5,
+          chipH: [41, 43, 43, 43, 43],
+          cardW: 300.5,
+          colGap: 26,
+          footerY: 1816.5,
+          gridY: 371,
+          chipX: [80, 149, 242, 328, 428],
+          chipW: [57, 81, 74, 88, 103],
+          descW: 344,
+          count: [1244, 45],
+        }
+      : // 구현 실측값 (/products @1440, 2026-12-17) — 디자인 규칙이 모두 PASS해야 하는 대조군
+        {
+          rowGap: 48,
+          cardH: 400,
+          chipH: [40, 40, 40, 40, 40],
+          cardW: 302,
+          colGap: 24,
+          footerY: 1760.5,
+          gridY: 368.5,
+          chipX: [80, 149, 243, 330, 431],
+          chipW: [57, 82, 75, 89, 106],
+          descW: 351,
+          count: [1248, 46],
+        };
+  const { chipX, chipW } = v;
   const rows = [0, 1, 2].map((r) => {
-    const y = 371 + r * (v.cardH + v.rowGap);
+    const y = v.gridY + r * (v.cardH + v.rowGap);
     return group(
       `Row ${r + 1}`,
       [0, 1, 2, 3].map((c) => {
@@ -131,14 +156,26 @@ export function productsDesign(variant: "design" | "impl") {
       group("Page Head", [
         shape("Background", 0, 80, 1440, 168, C.bgSection),
         text("Title", "All Products", 80, 118, 226, 50, H1, C.heading),
-        text("Description", "오늘 구운 빵과 디저트, 음료를 한 곳에서 만나보세요.", 80, 180, 344, 26, BODY_MD, C.body),
+        text(
+          "Description",
+          "오늘 구운 빵과 디저트, 음료를 한 곳에서 만나보세요.",
+          80,
+          180,
+          v.descW,
+          26,
+          BODY_MD,
+          C.body,
+        ),
       ]),
       group("Filter Bar", [
         group(
           "Chips",
-          chipX.map((x, i) => shape(`Chip ${i + 1}`, x, 288, chipW[i] ?? 0, v.chipH[i] ?? 0, C.badgeBg, 999)),
+          // 선택된 칩(전체)만 채우기(action-primary), 나머지는 테두리만 — 1차 스냅샷은 테두리를 다루지 않음
+          chipX.map((x, i) =>
+            shape(`Chip ${i + 1}`, x, 288, chipW[i] ?? 0, v.chipH[i] ?? 0, i === 0 ? C.action : undefined, 999),
+          ),
         ),
-        text("Count", "총 12개", 1244, 299, 45, 21, BODY_SM, C.caption),
+        text("Count", "총 12개", v.count[0] ?? 0, 299, v.count[1] ?? 0, 21, BODY_SM, C.caption),
       ]),
       group("Grid", rows),
       shape("Footer", 0, v.footerY, 1440, 252),

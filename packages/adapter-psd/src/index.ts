@@ -73,6 +73,14 @@ function kindOf(layer: Layer): DesignNode["kind"] {
   return "image";
 }
 
+function unionBox(boxes: Box[]): Box {
+  const x = Math.min(...boxes.map((b) => b.x));
+  const y = Math.min(...boxes.map((b) => b.y));
+  const r = Math.max(...boxes.map((b) => b.x + b.width));
+  const btm = Math.max(...boxes.map((b) => b.y + b.height));
+  return { x, y, width: r - x, height: btm - y };
+}
+
 function walk(layers: Layer[], parent: string | undefined, out: DesignNode[]) {
   const used = new Map<string, number>();
   for (const layer of layers) {
@@ -97,7 +105,17 @@ function walk(layers: Layer[], parent: string | undefined, out: DesignNode[]) {
     const text = layerText(layer);
     if (text) node.text = text;
     out.push(node);
-    if (layer.children) walk(layer.children, id, out);
+    if (layer.children) {
+      const start = out.length;
+      walk(layer.children, id, out);
+      // PSD 그룹은 자기 상자가 없다 → 보이는 직계 자식 상자의 합집합
+      if (node.box.width === 0 && node.box.height === 0) {
+        const kids = out
+          .slice(start)
+          .filter((c) => c.parent === id && c.visible && c.box.width > 0 && c.box.height > 0);
+        if (kids.length) node.box = unionBox(kids.map((c) => c.box));
+      }
+    }
   }
 }
 
