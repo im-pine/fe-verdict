@@ -9,13 +9,14 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b --pretty",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && tsc -p tsconfig.check.json",
     "format": "prettier --write .",
     "test": "vitest run"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
+    "ag-psd": "34.2.6",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "prettier": "3.10.3",
