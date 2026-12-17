@@ -129,4 +129,68 @@ describe("judge — 결정성 (§4)", () => {
     const i = input({ expectations: [exp("A"), exp("B")], results: [res("A", "FAIL"), res("B", "PASS")] });
     expect(JSON.stringify(judge(i))).toBe(JSON.stringify(judge(structuredClone(i))));
   });
+
+  it("입력 순서를 뒤집어도 판정 전체가 같음", () => {
+    const i = input({
+      expectations: [exp("A"), exp("B"), exp("C")],
+      results: [res("A", "FAIL"), res("B", "NO_REFERENCE"), res("C", "PASS"), res("X", "PASS")],
+      waivers: [waiver("B", "2027-01-01T00:00:00Z"), waiver("B", "2027-02-01T00:00:00Z")],
+      integrityViolations: ["v2", "v1"],
+    });
+    const r = {
+      ...i,
+      expectations: [...i.expectations].reverse(),
+      results: [...i.results].reverse(),
+      waivers: [...i.waivers].reverse(),
+      integrityViolations: [...i.integrityViolations].reverse(),
+    };
+    expect(judge(r)).toEqual(judge(i));
+    expect(judge(i).results.find((x) => x.ruleId === "B")?.waiver?.expiresAt).toBe("2027-02-01T00:00:00Z");
+  });
+
+  it("같은 검사의 결과가 여럿이면 순서와 무관하게 ERROR + BLOCKED", () => {
+    for (const results of [
+      [res("A", "FAIL"), res("A", "PASS")],
+      [res("A", "PASS"), res("A", "FAIL")],
+    ]) {
+      const v = judge(input({ expectations: [exp("A")], results }));
+      expect(v.results[0]?.status).toBe("ERROR");
+      expect(v.reasons.map((x) => x.code)).toContain("DUPLICATE_RESULT");
+    }
+  });
+});
+
+describe("judge — 예외 경계", () => {
+  it("흔들린 결과에는 유효한 예외도 적용 안 됨", () => {
+    const v = judge(
+      input({
+        expectations: [exp("A")],
+        results: [res("A", "FAIL", { flaky: true })],
+        waivers: [waiver("A", "2027-01-01T00:00:00Z")],
+      }),
+    );
+    expect(v.results[0]?.status).toBe("FAIL");
+    expect(v.overall).toBe("BLOCKED");
+  });
+
+  it("NO_REFERENCE · REVIEW_REQUIRED에도 예외 적용 → CONDITIONAL", () => {
+    for (const st of ["NO_REFERENCE", "REVIEW_REQUIRED"] as const) {
+      const v = judge(
+        input({ expectations: [exp("A")], results: [res("A", st)], waivers: [waiver("A", "2027-01-01T00:00:00Z")] }),
+      );
+      expect(v.results[0]?.status).toBe("WAIVED");
+      expect(v.overall).toBe("CONDITIONAL");
+    }
+  });
+
+  it("예상에 없는 결과의 지문은 해결된 부채로 보고하지 않음", () => {
+    const v = judge(
+      input({
+        expectations: [exp("A")],
+        results: [res("A", "PASS"), res("X", "FAIL", { fingerprint: "fp" })],
+        debtBaseline: { revision: "base", entries: [{ fingerprint: "fp" }] },
+      }),
+    );
+    expect(v.resolvedDebts).toEqual([]);
+  });
 });

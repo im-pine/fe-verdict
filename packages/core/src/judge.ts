@@ -28,12 +28,22 @@ const ORDER: Overall[] = ["BLOCKED", "PENDING", "CONDITIONAL", "APPROVED"];
 /** 판정 함수 — 순수 함수. 같은 입력이면 같은 판정 (verdict-and-data §3 · §4) */
 export function judge(input: JudgeInput): Verdict {
   const reasons: Reason[] = [];
+  // 입력 순서와 무관하게: 키 순서로 정렬하고, 같은 검사의 결과가 여럿이면 어느 것도 고르지 않는다
+  const byKeyOrder = (a: CheckKey, b: CheckKey) => (keyOf(a) < keyOf(b) ? -1 : keyOf(a) > keyOf(b) ? 1 : 0);
+  const count = new Map<string, number>();
+  for (const r of input.results) count.set(keyOf(r), (count.get(keyOf(r)) ?? 0) + 1);
   const byKey = new Map<string, Result>();
-  for (const r of input.results) byKey.set(keyOf(r), r);
+  for (const r of input.results) {
+    const n = count.get(keyOf(r)) ?? 0;
+    byKey.set(
+      keyOf(r),
+      n > 1 ? { ruleId: r.ruleId, unit: r.unit, status: "ERROR", message: `같은 검사의 결과가 ${n}개 (중복)` } : r,
+    );
+  }
   const debtByFp = new Map(input.debtBaseline.entries.map((e) => [e.fingerprint, e]));
   const seenDebt = new Set<string>();
 
-  const judged: JudgedResult[] = input.expectations.map((exp) => {
+  const judged: JudgedResult[] = [...input.expectations].sort(byKeyOrder).map((exp) => {
     const raw = byKey.get(keyOf(exp)) ?? {
       ruleId: exp.ruleId,
       unit: exp.unit,
@@ -56,9 +66,14 @@ export function judge(input: JudgeInput): Verdict {
 
     let waiver: Waiver | undefined;
     if (!debt && WAIVABLE.has(status) && !raw.flaky) {
-      waiver = input.waivers.find(
-        (w) => w.ruleId === exp.ruleId && w.unit === exp.unit && Date.parse(w.expiresAt) > Date.parse(input.now),
-      );
+      // 유효한 예외가 여럿이면 가장 늦게 만료되는 것 (입력 순서 무관)
+      waiver = input.waivers
+        .filter(
+          (w) => w.ruleId === exp.ruleId && w.unit === exp.unit && Date.parse(w.expiresAt) > Date.parse(input.now),
+        )
+        .sort(
+          (a, b) => b.expiresAt.localeCompare(a.expiresAt) || JSON.stringify(a).localeCompare(JSON.stringify(b)),
+        )[0];
     }
 
     const out: JudgedResult = { ...raw, level: exp.level, originalStatus: raw.status, status, debt };
@@ -70,8 +85,10 @@ export function judge(input: JudgeInput): Verdict {
   });
 
   const expected = new Set(input.expectations.map(keyOf));
-  const unexpected = input.results.filter((r) => !expected.has(keyOf(r)));
+  const unexpected = input.results.filter((r) => !expected.has(keyOf(r))).sort(byKeyOrder);
   for (const r of unexpected) {
+    // 부채 지문은 "본 것"으로 쳐서, 해결된 부채로 잘못 보고하지 않는다
+    if (r.fingerprint && debtByFp.has(r.fingerprint)) seenDebt.add(r.fingerprint);
     reasons.push({
       overall: "BLOCKED",
       code: "UNEXPECTED_RESULT",
@@ -80,7 +97,15 @@ export function judge(input: JudgeInput): Verdict {
     });
   }
 
-  for (const v of input.integrityViolations) reasons.push({ overall: "BLOCKED", code: "INTEGRITY", message: v });
+  const duplicated = [...count].filter(([, n]) => n > 1).map(([k]) => k);
+  if (duplicated.length)
+    reasons.push({
+      overall: "BLOCKED",
+      code: "DUPLICATE_RESULT",
+      message: `같은 검사의 결과가 여러 개인 항목 ${duplicated.length}개 (신뢰된 실행은 검사마다 결과 하나)`,
+    });
+  for (const v of [...input.integrityViolations].sort())
+    reasons.push({ overall: "BLOCKED", code: "INTEGRITY", message: v });
   const required = judged.filter((r) => r.level === "required");
   if (required.length === 0)
     reasons.push({ overall: "BLOCKED", code: "NO_REQUIRED", message: "필수 항목이 하나도 없는 계약" });
