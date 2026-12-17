@@ -12,6 +12,15 @@
     },
     {
       "path": "packages/adapter-psd"
+    },
+    {
+      "path": "packages/engine-render"
+    },
+    {
+      "path": "packages/engine-static"
+    },
+    {
+      "path": "packages/engine-target"
     }
   ]
 }

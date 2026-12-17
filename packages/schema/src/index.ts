@@ -152,3 +152,95 @@ export interface DesignSnapshot {
   capabilities: Record<Capability, CapabilityLevel>;
   frames: DesignFrame[];
 }
+
+// ── 엔진 관측 결과 (엔진은 관측만, 상태는 core가 부여) ──
+
+export interface Viewport {
+  width: number;
+  height: number;
+  deviceScaleFactor: number;
+}
+
+/** 디자인 노드 ↔ 화면 요소 매핑 (승인된 계약의 contract.design.mappings) */
+export interface Mapping {
+  node: string;
+  selector: string;
+  /** 같은 선택자가 여럿이면 표시 문구(공백 정리 후)가 같은 요소 */
+  text?: string;
+  /** 위 조건으로 고른 뒤 몇 번째 (0부터) */
+  index?: number;
+  /** text = 가로는 글자 상자 · 세로는 줄 상자 (디자인 노드가 글자일 때, S-1) */
+  measure?: "box" | "text";
+}
+
+export interface ComputedStyleObs {
+  fontFamily: string;
+  fontWeight: number;
+  fontSize: number;
+  /** px. `normal`이면 없음 */
+  lineHeight?: number;
+  letterSpacing: number;
+  color: string;
+  backgroundColor: string;
+  radius: [number, number, number, number];
+}
+
+export interface ElementObservation {
+  node: string;
+  /** 조건에 맞은 요소 수 */
+  matched: number;
+  /** 문서 기준 경계 상자. 글자 노드는 가로 = 글자 상자, 세로 = 줄 상자 */
+  box?: Box;
+  style?: ComputedStyleObs;
+  /** 실제로 글자를 그린 글꼴 (CDP platform fonts) */
+  renderedFonts?: string[];
+}
+
+export interface ScreenObservation {
+  route: string;
+  viewport: Viewport;
+  elements: ElementObservation[];
+  /** 전체 페이지 캡처 파일 (결과 폴더 기준) · SHA-256 */
+  screenshot?: { file: string; sha256: string };
+  error?: string;
+}
+
+export type StyleGroup = "color" | "spacing" | "layout_size" | "typography" | "decoration" | "other";
+
+export interface StyleFinding {
+  file: string;
+  line: number;
+  column: number;
+  candidate: string;
+  /** arbitrary-value · arbitrary-property · non-project-theme-color */
+  form: string;
+  group: StyleGroup;
+  raw: string;
+  declarations: string[];
+  tokenSuggestions: string[];
+}
+
+export interface StyleObservation {
+  tailwindVersion: string;
+  files: string[];
+  findings: StyleFinding[];
+  error?: string;
+}
+
+export interface EnvRecord {
+  image: string;
+  arch: string;
+  node: string;
+  browser?: string;
+  sourceRevision: string;
+  timezone: string;
+  locale: string;
+}
+
+export interface Observations {
+  env: EnvRecord;
+  screens: ScreenObservation[];
+  style?: StyleObservation;
+  /** 단계 실패 (설치 · 빌드 · 기동 등) */
+  errors: { stage: string; message: string }[];
+}
