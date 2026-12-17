@@ -1,0 +1,683 @@
+{
+ "counts": {
+  "cards": 12,
+  "chips": 5
+ },
+ "rows": [
+  {
+   "id": "7:172",
+   "name": "Header",
+   "prop": "x",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:172",
+   "name": "Header",
+   "prop": "y",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:172",
+   "name": "Header",
+   "prop": "w",
+   "exp": 1440,
+   "act": 1440,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:172",
+   "name": "Header",
+   "prop": "h",
+   "exp": 80,
+   "act": 81,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:195",
+   "name": "Page Head",
+   "prop": "x",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:195",
+   "name": "Page Head",
+   "prop": "y",
+   "exp": 80,
+   "act": 81,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:195",
+   "name": "Page Head",
+   "prop": "w",
+   "exp": 1440,
+   "act": 1440,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:195",
+   "name": "Page Head",
+   "prop": "h",
+   "exp": 168,
+   "act": 167.59,
+   "diff": -0.41,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "y",
+   "exp": 118,
+   "act": 119,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "w",
+   "exp": 226,
+   "act": 226,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "h",
+   "exp": 50,
+   "act": 50,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "font-size",
+   "exp": 40,
+   "act": 40,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "font-weight",
+   "exp": 700,
+   "act": 700,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "line-height",
+   "exp": 50,
+   "act": 50,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "letter-spacing(%가정)",
+   "exp": -1,
+   "act": -1,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:197",
+   "name": "Title",
+   "prop": "color",
+   "exp": "#4d3121",
+   "act": "#4d3121",
+   "diff": null,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "y",
+   "exp": 180,
+   "act": 181,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "w",
+   "exp": 344,
+   "act": 351,
+   "diff": 7,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "h",
+   "exp": 26,
+   "act": 25.59,
+   "diff": -0.41,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "font-size",
+   "exp": 16,
+   "act": 16,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "font-weight",
+   "exp": 400,
+   "act": 400,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "line-height",
+   "exp": 25.6,
+   "act": 25.6,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "letter-spacing(%가정)",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:198",
+   "name": "Description",
+   "prop": "color",
+   "exp": "#684432",
+   "act": "#684432",
+   "diff": null,
+   "status": "PASS"
+  },
+  {
+   "id": "7:200",
+   "name": "Chips",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:200",
+   "name": "Chips",
+   "prop": "y",
+   "exp": 288,
+   "act": 288.59,
+   "diff": 0.59,
+   "status": "PASS"
+  },
+  {
+   "id": "7:200",
+   "name": "Chips",
+   "prop": "w",
+   "exp": 451,
+   "act": 457,
+   "diff": 6,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:200",
+   "name": "Chips",
+   "prop": "h",
+   "exp": 43,
+   "act": 40,
+   "diff": -3,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:201",
+   "name": "Chip 1",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:201",
+   "name": "Chip 1",
+   "prop": "y",
+   "exp": 288,
+   "act": 288.59,
+   "diff": 0.59,
+   "status": "PASS"
+  },
+  {
+   "id": "7:201",
+   "name": "Chip 1",
+   "prop": "w",
+   "exp": 57,
+   "act": 57,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:201",
+   "name": "Chip 1",
+   "prop": "h",
+   "exp": 41,
+   "act": 40,
+   "diff": -1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:203",
+   "name": "Chip 2",
+   "prop": "x",
+   "exp": 149,
+   "act": 149,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:203",
+   "name": "Chip 2",
+   "prop": "y",
+   "exp": 288,
+   "act": 288.59,
+   "diff": 0.59,
+   "status": "PASS"
+  },
+  {
+   "id": "7:203",
+   "name": "Chip 2",
+   "prop": "w",
+   "exp": 81,
+   "act": 82,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:203",
+   "name": "Chip 2",
+   "prop": "h",
+   "exp": 43,
+   "act": 40,
+   "diff": -3,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "x",
+   "exp": 1244,
+   "act": 1248,
+   "diff": 4,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "y",
+   "exp": 299,
+   "act": 298.09,
+   "diff": -0.91,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "w",
+   "exp": 45,
+   "act": 46,
+   "diff": 1,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "h",
+   "exp": 21,
+   "act": 21,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "font-size",
+   "exp": 14,
+   "act": 14,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "font-weight",
+   "exp": 400,
+   "act": 400,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "line-height",
+   "exp": 21,
+   "act": 21,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "letter-spacing(%가정)",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:212",
+   "name": "Count",
+   "prop": "color",
+   "exp": "#805940",
+   "act": "#805940",
+   "diff": null,
+   "status": "PASS"
+  },
+  {
+   "id": "7:216",
+   "name": "Card r1c1",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:216",
+   "name": "Card r1c1",
+   "prop": "y",
+   "exp": 371,
+   "act": 368.59,
+   "diff": -2.41,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:216",
+   "name": "Card r1c1",
+   "prop": "w",
+   "exp": 300.5,
+   "act": 302,
+   "diff": 1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:216",
+   "name": "Card r1c1",
+   "prop": "h",
+   "exp": 404.5,
+   "act": 399.98,
+   "diff": -4.52,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:222",
+   "name": "Card r1c2",
+   "prop": "x",
+   "exp": 406.5,
+   "act": 406,
+   "diff": -0.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:222",
+   "name": "Card r1c2",
+   "prop": "y",
+   "exp": 371,
+   "act": 368.59,
+   "diff": -2.41,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:222",
+   "name": "Card r1c2",
+   "prop": "w",
+   "exp": 300.5,
+   "act": 302,
+   "diff": 1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:222",
+   "name": "Card r1c2",
+   "prop": "h",
+   "exp": 404.5,
+   "act": 399.98,
+   "diff": -4.52,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:234",
+   "name": "Card r1c4",
+   "prop": "x",
+   "exp": 1059.5,
+   "act": 1058,
+   "diff": -1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:234",
+   "name": "Card r1c4",
+   "prop": "y",
+   "exp": 371,
+   "act": 368.59,
+   "diff": -2.41,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:234",
+   "name": "Card r1c4",
+   "prop": "w",
+   "exp": 300.5,
+   "act": 302,
+   "diff": 1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:234",
+   "name": "Card r1c4",
+   "prop": "h",
+   "exp": 404.5,
+   "act": 399.98,
+   "diff": -4.52,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:241",
+   "name": "Card r2c1",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:241",
+   "name": "Card r2c1",
+   "prop": "y",
+   "exp": 831.5,
+   "act": 816.58,
+   "diff": -14.92,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:241",
+   "name": "Card r2c1",
+   "prop": "w",
+   "exp": 300.5,
+   "act": 302,
+   "diff": 1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:241",
+   "name": "Card r2c1",
+   "prop": "h",
+   "exp": 404.5,
+   "act": 399.98,
+   "diff": -4.52,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:266",
+   "name": "Card r3c1",
+   "prop": "x",
+   "exp": 80,
+   "act": 80,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:266",
+   "name": "Card r3c1",
+   "prop": "y",
+   "exp": 1292,
+   "act": 1264.56,
+   "diff": -27.44,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:266",
+   "name": "Card r3c1",
+   "prop": "w",
+   "exp": 300.5,
+   "act": 302,
+   "diff": 1.5,
+   "status": "PASS"
+  },
+  {
+   "id": "7:266",
+   "name": "Card r3c1",
+   "prop": "h",
+   "exp": 404.5,
+   "act": 399.98,
+   "diff": -4.52,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:290",
+   "name": "Footer",
+   "prop": "x",
+   "exp": 0,
+   "act": 0,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:290",
+   "name": "Footer",
+   "prop": "y",
+   "exp": 1816.5,
+   "act": 1760.55,
+   "diff": -55.95,
+   "status": "FAIL"
+  },
+  {
+   "id": "7:290",
+   "name": "Footer",
+   "prop": "w",
+   "exp": 1440,
+   "act": 1440,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:290",
+   "name": "Footer",
+   "prop": "h",
+   "exp": 252,
+   "act": 251.8,
+   "diff": -0.2,
+   "status": "PASS"
+  },
+  {
+   "id": "body",
+   "name": "Page",
+   "prop": "background",
+   "exp": "#f8f2eb",
+   "act": "#f8f2eb",
+   "diff": null,
+   "status": "PASS"
+  },
+  {
+   "id": "7:195",
+   "name": "Page Head",
+   "prop": "background",
+   "exp": "#ece1d1",
+   "act": "#ece1d1",
+   "diff": null,
+   "status": "PASS"
+  },
+  {
+   "id": "card-img",
+   "name": "Card image",
+   "prop": "radius",
+   "exp": 12,
+   "act": 12,
+   "diff": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "7:201",
+   "name": "Chip 1",
+   "prop": "radius(pill)",
+   "exp": "pill",
+   "act": "pill",
+   "diff": null,
+   "status": "PASS"
+  }
+ ]
+}

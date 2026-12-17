@@ -1,0 +1,29 @@
+{
+  "_source": "Figma MCP get_metadata / get_variable_defs (fileKey K2JSj6AYetrUr0BpoN4R7u, node 7:171 Product List, 2026-12-17). 좌표는 프레임 원점 기준으로 환산",
+  "frame": { "id": "7:171", "width": 1440, "height": 2068.5 },
+  "nodes": [
+    { "id": "7:172", "name": "Header", "box": [0, 0, 1440, 80] },
+    { "id": "7:195", "name": "Page Head", "box": [0, 80, 1440, 168] },
+    { "id": "7:197", "name": "Title", "box": [80, 118, 226, 50], "text": "All Products", "style": "Heading/H1", "color": "--text-heading" },
+    { "id": "7:198", "name": "Description", "box": [80, 180, 344, 26], "style": "Body/MD", "color": "--text-body" },
+    { "id": "7:200", "name": "Chips", "box": [80, 288, 451, 43] },
+    { "id": "7:201", "name": "Chip 1", "box": [80, 288, 57, 41] },
+    { "id": "7:203", "name": "Chip 2", "box": [149, 288, 81, 43] },
+    { "id": "7:212", "name": "Count", "box": [1244, 299, 45, 21], "style": "Body/SM", "color": "--text-caption" },
+    { "id": "7:216", "name": "Card r1c1", "box": [80, 371, 300.5, 404.5] },
+    { "id": "7:222", "name": "Card r1c2", "box": [406.5, 371, 300.5, 404.5] },
+    { "id": "7:234", "name": "Card r1c4", "box": [1059.5, 371, 300.5, 404.5] },
+    { "id": "7:241", "name": "Card r2c1", "box": [80, 831.5, 300.5, 404.5] },
+    { "id": "7:266", "name": "Card r3c1", "box": [80, 1292, 300.5, 404.5] },
+    { "id": "7:290", "name": "Footer", "box": [0, 1816.5, 1440, 252] }
+  ],
+  "tokens": {
+    "--text-heading": "#4d3121", "--text-body": "#684432", "--text-caption": "#805940", "--bg-page": "#f8f2eb", "--bg-section": "#ece1d1",
+    "--action-primary": "#607e5f", "--radius-card": 12, "--radius-pill": 999
+  },
+  "textStyles": {
+    "Heading/H1": { "size": 40, "weight": 700, "lineHeight": 1.25, "letterSpacing": -2.5 },
+    "Body/MD": { "size": 16, "weight": 400, "lineHeight": 1.6, "letterSpacing": 0 },
+    "Body/SM": { "size": 14, "weight": 400, "lineHeight": 1.5, "letterSpacing": 0 }
+  }
+}
