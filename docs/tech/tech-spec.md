@@ -50,7 +50,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | `@fe-verdict/cli` | 명령 진입점 (`verify` · `approve` · `snapshot` · `report` …) | 호스트 | CLI 라이브러리 |
 | `container/` | 실행 이미지 정의 (Node · Chromium · 글꼴 · locale · 시간대) | — | — |
 
-- 의존 방향: `cli → orchestrator → (engine-*, store, figma) → schema`, `orchestrator → core → schema`. **core는 엔진 · 저장소를 모른다**
+- 의존 방향: `cli → orchestrator → (engine-*, store, design-core → adapter-*) → schema`, `orchestrator → core → schema`. **core는 엔진 · 저장소를 모른다**
 - 엔진은 "관측 결과"만 돌려준다. 상태(PASS/FAIL …) 부여는 core만 한다
 
 ## 4. 외부 라이브러리 (제안 — 사용자 확인 대상)
@@ -62,7 +62,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | 브라우저 | `playwright` 1.66 (라이브러리, 테스트 러너 아님) | 제안 | Chromium 실행 · 화면 크기 · DPR · CDP 세션 · 대기 | puppeteer |
 | 캐스케이드 | CDP `CSS.getMatchedStylesForNode` (Playwright CDP 세션) + **도구가 승자 계산** | S-3 확인 | 라이브러리 없음. 계산값 대조 3,656/3,656 일치. 논리→물리 속성 변환 필수 | — |
 | 접근성 | `axe-core` 4.14 | 제안 | 사실상 표준 규칙 · "판단 불가" 구분 | — |
-| 이미지 비교 | `pixelmatch` 8 + `pngjs` 7 | 스파이크 대기 (S-1) | 순수 JS · 결정적 | `odiff-bin` · `sharp` |
+| 이미지 비교 | `pixelmatch` 8 + `pngjs` 7 | 제안 (S-1에서 요소 대조 경로 확인, 이미지 차이 비교는 개발 첫 단계 테스트) | 순수 JS · 결정적 | `odiff-bin` · `sharp` |
 | 대상 Tailwind | **대상의** `@tailwindcss/node`(`compile` · `__unstable__loadDesignSystem`) · `@tailwindcss/oxide`(`Scanner`) | S-2 확인 | 도구 의존성 아님. 대상 트리에서 직접 → 통합 패키지 경유로 찾아 로드. `__unstable__` API라 대상 버전별 어댑터 + 버전 기록 | — |
 | 소스 파서 (TS/JSX) | `oxc-parser` 0.16x | 제안 | 클래스 위치는 대상 스캐너가 담당(S-2) → 파서는 인라인 `style={{}}` · 문자열 조합 클래스 · 억제 주석만. 타입 정보 불필요라 빠른 oxc | `typescript` · `@babel/parser` |
 | CSS 파서 | `postcss` 8.5 | 제안 | 위치 보존 · 생태계 | `lightningcss` |
@@ -79,7 +79,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | Figma REST 타입 | `@figma/rest-api-spec` | 제안 | 공식 타입 | — |
 | PDF 시안 | `pdfjs-dist` | 제안 | PDF 페이지를 래스터로 (L1 원천) | Chromium 렌더 |
 | DTCG 토큰 | 자체 파서 (DTCG 2025.10 스키마) + `zod` | 제안 | 형식이 단순 · 안정판 | `style-dictionary` |
-| 원천 인증 정보 | 운영체제 키체인 (`security` CLI · Windows/Linux 대응은 후속) | 제안 | Figma 로그인 · 토큰 저장 | 파일(권한 600) |
+| 원천 인증 정보 | MVP: 파일(`~/.config/fe-verdict/`, 권한 600) · 후속: 운영체제 키체인 | 제안 | S-1에서 파일 방식으로 실사용 확인, 키체인은 OS별 대응 필요 | — |
 
 ## 4.1 규칙 설정 (ESLint식, `docs/spec/configuration.md`)
 
