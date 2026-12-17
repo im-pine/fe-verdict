@@ -34,7 +34,7 @@ importers:
         version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5))
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1))
 
   packages/adapter-psd:
     dependencies:
@@ -47,6 +47,30 @@ importers:
       ag-psd:
         specifier: 34.2.6
         version: 34.2.6
+
+  packages/cli:
+    dependencies:
+      '@fe-verdict/adapter-psd':
+        specifier: workspace:*
+        version: link:../adapter-psd
+      '@fe-verdict/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fe-verdict/orchestrator':
+        specifier: workspace:*
+        version: link:../orchestrator
+      '@fe-verdict/report':
+        specifier: workspace:*
+        version: link:../report
+      '@fe-verdict/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@fe-verdict/store':
+        specifier: workspace:*
+        version: link:../store
+      commander:
+        specifier: 15.1.0
+        version: 15.1.0
 
   packages/core:
     dependencies:
@@ -93,7 +117,53 @@ importers:
         specifier: 1.63.0
         version: 1.63.0
 
+  packages/orchestrator:
+    dependencies:
+      '@fe-verdict/adapter-psd':
+        specifier: workspace:*
+        version: link:../adapter-psd
+      '@fe-verdict/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fe-verdict/design-core':
+        specifier: workspace:*
+        version: link:../design-core
+      '@fe-verdict/engine-target':
+        specifier: workspace:*
+        version: link:../engine-target
+      '@fe-verdict/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@fe-verdict/store':
+        specifier: workspace:*
+        version: link:../store
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      ag-psd:
+        specifier: 34.2.6
+        version: 34.2.6
+
+  packages/report:
+    dependencies:
+      '@fe-verdict/schema':
+        specifier: workspace:*
+        version: link:../schema
+
   packages/schema: {}
+
+  packages/store:
+    dependencies:
+      '@fe-verdict/design-core':
+        specifier: workspace:*
+        version: link:../design-core
+      '@fe-verdict/schema':
+        specifier: workspace:*
+        version: link:../schema
 
 packages:
 
@@ -428,6 +498,10 @@ packages:
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
+
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -918,9 +992,17 @@ packages:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
 
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
   yocto-queue@0.1.0:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -1173,14 +1255,14 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitest/mocker@5.1.2(vite@8.4.4(@types/node@24.19.5))':
+  '@vitest/mocker@5.1.2(vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.1
     optionalDependencies:
-      vite: 8.4.4(@types/node@24.19.5)
+      vite: 8.4.4(@types/node@24.19.5)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -1223,6 +1305,8 @@ snapshots:
   canonicalize@5.1.0: {}
 
   chai@6.3.0: {}
+
+  commander@15.1.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
@@ -1569,7 +1653,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  vite@8.4.4(@types/node@24.19.5):
+  vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1580,11 +1664,12 @@ snapshots:
       '@types/node': 24.19.5
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
+      yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)):
+  vitest@5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.4(@types/node@24.19.5))
+      '@vitest/mocker': 5.1.2(vite@8.4.4(@types/node@24.19.5)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -1595,7 +1680,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.4(@types/node@24.19.5)
+      vite: 8.4.4(@types/node@24.19.5)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.19.5
@@ -1610,4 +1695,8 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
+  yaml@2.9.1: {}
+
   yocto-queue@0.1.0: {}
+
+  zod@4.6.7: {}
