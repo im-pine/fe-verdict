@@ -146,14 +146,15 @@ interface DesignAdapter {
 | 1 | 공통 형식 구조 채택 | 어댑터 + DSN / Figma 전용 유지 | **결정: 어댑터 + DSN** (사용자 결정, 2026-12-17) |
 | 2 | MVP 어댑터 범위 | 아래 묶음 중 선택 | **결정: Figma + 이미지 · PDF + DTCG 토큰 + 렌더 기준(URL)** (사용자 결정, 2026-12-17). 다음 후보: Penpot · Sketch · PSD · Zeplin |
 | 3 | 토큰 수집 | Figma 플러그인 내보내기(기존 결정) / DTCG 파일 · 원천 API 자동 | **결정: DTCG 파일 · 원천 API 자동 수집** — 기존 "플러그인 내보내기" 결정 대체 (사용자 결정, 2026-12-17) |
-| 4 | Figma 연결 | 로그인 1회(+CI는 토큰) / 토큰만 | 제안: 로그인 1회 + CI 토큰 (사용자 확인 전) |
+| 4 | Figma 연결 | 로그인 1회(+CI는 토큰) / 토큰만 | 제안: MVP는 읽기 전용 토큰 파일(권한 600, 1회 설정 · 최대 90일) + 만료 전 안내, 로그인 1회(OAuth)는 PKCE 확인 후 추가. Figma MCP는 월 호출 한도로 제외 ([S-1](spikes/s1-figma.md) §2) (사용자 확인 전) |
 | 5 | 기획 · 명세 일반화 | PRD 입력 "Figma 스냅샷" → "디자인 스냅샷", Reference 모델, DES 기능 · F-STY-10 · 20의 "Figma 변수" → "디자인 토큰 원천" | **결정: 일반화** (사용자 결정, 2026-12-17) — 2단계 문서 수정 PR 별도 |
 
 ## 10. 확인 못 한 것 (스파이크 후보)
 
 - Sketch 화면 이미지 렌더를 macOS 밖(컨테이너)에서 만들 방법 — 없으면 Sketch 원천의 시각 비교는 macOS 호스트에서만
 - PSD 텍스트 스타일(구간별 글꼴 · 크기) 추출 정확도 — 라이브러리가 단락 · 문자 스타일 미지원으로 밝힘
-- Figma Free 플랜에서 노드의 변수 참조(`boundVariables`)만으로 토큰 값 대조가 되는지
+- Figma Free 플랜에서 REST 노드의 변수 참조(`boundVariables`)만으로 토큰 값 대조가 되는지 — MCP로는 이름 · 값을 얻음, REST는 대상 파일 잠김으로 미확인 ([S-1](spikes/s1-figma.md))
+- 잠긴 · 내보내기 금지 Figma 파일: REST 전부 403 → 어댑터는 ERROR + 해결 안내, 승인된 스냅샷이 있으면 그것으로 검증 (S-1에서 확인, 동작 설계는 제안)
 - Framer Server API가 노드 기하 · 스타일을 어디까지 주는지 (베타 · 요금 상태 포함)
 - Penpot의 토큰 API 공개 여부 (문서상 "곧 제공" · "단기 계획")
 - XD `.xd` 내부 JSON을 직접 읽을 수 있는지 (공식 문서 없음, 유지보수 모드)
@@ -173,4 +174,5 @@ interface DesignAdapter {
 - Photoshop 파일 형식 명세(Adobe): https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/
 - Illustrator PDF 호환 저장(Adobe): https://helpx.adobe.com/illustrator/using/saving-artwork.html
 - Webflow 개발자 문서(Data API · 게시 사이트): https://developers.webflow.com/
+- Figma MCP 호출 한도: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/ · https://developers.figma.com/docs/figma-mcp-server/plans-access-and-permissions
 - Figma 인증 · 토큰 만료: https://developers.figma.com/docs/rest-api/authentication · Figma 변수 API: https://developers.figma.com/docs/rest-api/variables
