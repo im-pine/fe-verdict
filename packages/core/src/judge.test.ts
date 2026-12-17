@@ -1,0 +1,132 @@
+import { describe, expect, it } from "vitest";
+import type { Expectation, Result, Waiver } from "@fe-verdict/schema";
+import { judge, type JudgeInput } from "./judge.js";
+
+const NOW = "2026-12-17T00:00:00Z";
+const exp = (ruleId: string, level: Expectation["level"] = "required"): Expectation => ({ ruleId, unit: "u", level });
+const res = (ruleId: string, status: Result["status"], extra: Partial<Result> = {}): Result => ({
+  ruleId,
+  unit: "u",
+  status,
+  ...extra,
+});
+const input = (p: Partial<JudgeInput>): JudgeInput => ({
+  expectations: [],
+  results: [],
+  waivers: [],
+  debtBaseline: { revision: "base", entries: [] },
+  now: NOW,
+  integrityViolations: [],
+  ...p,
+});
+const waiver = (ruleId: string, expiresAt: string): Waiver => ({
+  ruleId,
+  unit: "u",
+  reason: "r",
+  approver: "user",
+  approvedAt: "2026-12-01T00:00:00Z",
+  expiresAt,
+});
+
+// verdict-and-data §3.1 결정 절차 · §2 상태 · §3.2 예외 — 표 그대로
+describe("judge — 결정 절차 (§3.1)", () => {
+  const cases: [string, Partial<JudgeInput>, string][] = [
+    ["필수 모두 PASS → APPROVED", { expectations: [exp("A")], results: [res("A", "PASS")] }, "APPROVED"],
+    ["필수 FAIL → BLOCKED", { expectations: [exp("A")], results: [res("A", "FAIL")] }, "BLOCKED"],
+    ["필수 ERROR → BLOCKED", { expectations: [exp("A")], results: [res("A", "ERROR")] }, "BLOCKED"],
+    ["결과 없음 → NOT_RUN → BLOCKED", { expectations: [exp("A")], results: [] }, "BLOCKED"],
+    ["flaky PASS → BLOCKED", { expectations: [exp("A")], results: [res("A", "PASS", { flaky: true })] }, "BLOCKED"],
+    ["NO_REFERENCE → PENDING", { expectations: [exp("A")], results: [res("A", "NO_REFERENCE")] }, "PENDING"],
+    ["REVIEW_REQUIRED → PENDING", { expectations: [exp("A")], results: [res("A", "REVIEW_REQUIRED")] }, "PENDING"],
+    [
+      "유효한 예외 → CONDITIONAL",
+      { expectations: [exp("A")], results: [res("A", "FAIL")], waivers: [waiver("A", "2027-01-01T00:00:00Z")] },
+      "CONDITIONAL",
+    ],
+    [
+      "만료된 예외 → 원래 상태(BLOCKED)",
+      { expectations: [exp("A")], results: [res("A", "FAIL")], waivers: [waiver("A", "2026-12-01T00:00:00Z")] },
+      "BLOCKED",
+    ],
+    [
+      "ERROR에는 예외 적용 불가",
+      { expectations: [exp("A")], results: [res("A", "ERROR")], waivers: [waiver("A", "2027-01-01T00:00:00Z")] },
+      "BLOCKED",
+    ],
+    ["필수 항목 없음 → BLOCKED", { expectations: [exp("A", "warning")], results: [res("A", "PASS")] }, "BLOCKED"],
+    [
+      "경고 FAIL은 판정에 영향 없음",
+      { expectations: [exp("A"), exp("B", "warning")], results: [res("A", "PASS"), res("B", "FAIL")] },
+      "APPROVED",
+    ],
+    [
+      "입력 무결성 위반 → BLOCKED",
+      { expectations: [exp("A")], results: [res("A", "PASS")], integrityViolations: ["계약 미승인"] },
+      "BLOCKED",
+    ],
+    [
+      "예상에 없는 결과 → BLOCKED",
+      { expectations: [exp("A")], results: [res("A", "PASS"), res("X", "PASS")] },
+      "BLOCKED",
+    ],
+    [
+      "사유 없는 NOT_APPLICABLE → NOT_RUN → BLOCKED",
+      { expectations: [exp("A")], results: [res("A", "NOT_APPLICABLE")] },
+      "BLOCKED",
+    ],
+    [
+      "사유 있는 NOT_APPLICABLE → APPROVED",
+      { expectations: [exp("A")], results: [res("A", "NOT_APPLICABLE", { notApplicableReason: "승인된 제외" })] },
+      "APPROVED",
+    ],
+    [
+      "BLOCKED가 PENDING을 이김",
+      { expectations: [exp("A"), exp("B")], results: [res("A", "NO_REFERENCE"), res("B", "FAIL")] },
+      "BLOCKED",
+    ],
+  ];
+  it.each(cases)("%s", (_, p, overall) => {
+    expect(judge(input(p)).overall).toBe(overall);
+  });
+
+  it("해당하는 모든 사유를 보고", () => {
+    const v = judge(
+      input({ expectations: [exp("A"), exp("B")], results: [res("A", "NO_REFERENCE"), res("B", "FAIL")] }),
+    );
+    expect(v.reasons.map((r) => r.code).sort()).toEqual(["FAIL", "NO_REFERENCE"]);
+  });
+});
+
+describe("judge — 기존 부채 (§2.2)", () => {
+  const base = { revision: "base", entries: [{ fingerprint: "fp1", metric: 4 }, { fingerprint: "gone" }] };
+  it("같은 지문 FAIL은 debt — 차단하지 않고 보고", () => {
+    const v = judge(
+      input({
+        expectations: [exp("A")],
+        results: [res("A", "FAIL", { fingerprint: "fp1", metric: 4 })],
+        debtBaseline: base,
+      }),
+    );
+    expect(v.overall).toBe("APPROVED");
+    expect(v.debts).toHaveLength(1);
+    expect(v.resolvedDebts.map((e) => e.fingerprint)).toEqual(["gone"]);
+  });
+  it("연속값이 기준 시점보다 나빠지면 신규 위반", () => {
+    const v = judge(
+      input({
+        expectations: [exp("A")],
+        results: [res("A", "FAIL", { fingerprint: "fp1", metric: 6 })],
+        debtBaseline: base,
+      }),
+    );
+    expect(v.overall).toBe("BLOCKED");
+    expect(v.debts).toHaveLength(0);
+  });
+});
+
+describe("judge — 결정성 (§4)", () => {
+  it("같은 입력 → 같은 판정", () => {
+    const i = input({ expectations: [exp("A"), exp("B")], results: [res("A", "FAIL"), res("B", "PASS")] });
+    expect(JSON.stringify(judge(i))).toBe(JSON.stringify(judge(structuredClone(i))));
+  });
+});
