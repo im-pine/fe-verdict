@@ -81,7 +81,12 @@ export function adjacentPairs(nodes: DesignNode[]): Pair[] {
       let best: { n: DesignNode; gap: number } | undefined;
       for (const b of nodes) {
         if (a === b || contains(a.box, b.box) || contains(b.box, a.box)) continue;
-        if (a.parent !== b.parent && leaf(a.id) !== leaf(b.id)) continue;
+        if (a.parent !== b.parent) {
+          // 부모가 다르면 같은 이름 계열이고, 둘 중 하나만 감싸는 매핑 노드가 없어야 함 (카드 ↔ 카드는 쌍, 카드 속 이미지 ↔ 이미지는 아님)
+          if (leaf(a.id) !== leaf(b.id)) continue;
+          const split = nodes.some((c) => c !== a && c !== b && contains(c.box, a.box) !== contains(c.box, b.box));
+          if (split) continue;
+        }
         const A = a.box;
         const B = b.box;
         const gap = axis === "x" ? B.x - (A.x + A.width) : B.y - (A.y + A.height);
@@ -91,6 +96,19 @@ export function adjacentPairs(nodes: DesignNode[]): Pair[] {
             ? overlap(A.y, A.y + A.height, B.y, B.y + B.height) / Math.min(A.height, B.height)
             : overlap(A.x, A.x + A.width, B.x, B.x + B.width) / Math.min(A.width, B.width);
         if (!(ov >= 0.5)) continue;
+        // 사이에 다른 매핑 노드가 끼어 있으면 인접이 아님
+        const between = nodes.some((c) => {
+          if (c === a || c === b || contains(c.box, A) || contains(c.box, B)) return false;
+          const C = c.box;
+          return axis === "x"
+            ? C.x >= A.x + A.width - 0.5 &&
+                C.x + C.width <= B.x + 0.5 &&
+                overlap(A.y, A.y + A.height, C.y, C.y + C.height) > 0
+            : C.y >= A.y + A.height - 0.5 &&
+                C.y + C.height <= B.y + 0.5 &&
+                overlap(A.x, A.x + A.width, C.x, C.x + C.width) > 0;
+        });
+        if (between) continue;
         if (!best || gap < best.gap - 1e-6 || (Math.abs(gap - best.gap) < 1e-6 && b.id < best.n.id))
           best = { n: b, gap };
       }
@@ -329,17 +347,23 @@ export function evaluateDesign(
       }
       case "R-DES-09-02": {
         if (!n.radius) break;
-        // 알약형: 짧은 변의 절반을 넘는 반경은 같은 모양 (999 · 9999px · infinity)
-        const cap = (r: number, b: Box) => Math.min(r, Math.min(b.width, b.height) / 2);
-        const exp = n.radius.map((r) => r2(cap(r, D)));
-        const act = s.radius.map((r) => r2(cap(r, M)));
-        const d = Math.max(...exp.map((v, i) => Math.abs(v - (act[i] ?? 0))));
+        // 알약형: 짧은 변의 절반 이상인 반경은 크기와 무관하게 같은 모양 (999 · 9999px · infinity)
+        const shape = (r: number, b: Box) => (r >= Math.min(b.width, b.height) / 2 - 0.5 ? "pill" : r2(r));
+        const exp = n.radius.map((r) => shape(r, D));
+        const act = s.radius.map((r) => shape(r, M));
+        const d = Math.max(
+          ...exp.map((v, i) => {
+            const w = act[i];
+            if (v === "pill" || w === "pill") return v === w ? 0 : Infinity;
+            return Math.abs(v - (w ?? 0));
+          }),
+        );
         results.push({
           ...base,
           status: d <= tol.radius ? "PASS" : "FAIL",
           expected: { radius: exp },
           actual: { radius: act },
-          metric: d,
+          metric: Number.isFinite(d) ? d : 999,
           fingerprint: fp("radius"),
           message: `모서리 반경 ${exp.join("/")} → ${act.join("/")}`,
         });

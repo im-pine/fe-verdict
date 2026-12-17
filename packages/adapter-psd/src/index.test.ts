@@ -49,3 +49,11 @@ describe("adapter-psd", () => {
     expect(snap("impl").source.contentHash).not.toBe(s.source.contentHash);
   });
 });
+
+describe("그룹 상자", () => {
+  it("PSD 그룹은 자식 상자의 합집합", () => {
+    const s = psdToSnapshot(writePsdBuffer(productsDesign("design")), "d.psd");
+    const chips = s.frames[0]?.nodes.find((n) => n.id === "Filter Bar/Chips");
+    expect(chips?.box).toEqual({ x: 80, y: 288, width: 451, height: 43 });
+  });
+});

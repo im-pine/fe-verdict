@@ -7,7 +7,7 @@ export interface LevelConfig {
   /** 규칙 ID 또는 와일드카드(`R-DES-*`) → 수준. 구체적인 패턴이 이김 */
   rules?: Record<string, RuleSetting>;
   /** 스타일 속성군 수준 — 규칙을 가로질러 적용 */
-  propertyLevels?: Partial<Record<StyleGroup, RuleSetting>>;
+  propertyLevels?: Partial<Record<StyleGroup, RuleSetting | undefined>>;
 }
 
 const toLevel = (s: RuleSetting): Level | null => (s === "error" ? "required" : s === "warn" ? "warning" : null);

@@ -132,6 +132,58 @@ describe("디자인 규칙", () => {
     expect(pos?.related).toEqual(["screen:/p@1440x900|Grid/Row 1/Card 1/Frame"]);
   });
 
+  it("부모가 다른 쌍은 한쪽만 감싸는 노드가 있으면 제외 (카드 속 이미지끼리)", () => {
+    const nodes = [
+      node("Row 1/Card/Frame", 0, 0, 100, 200),
+      node("Row 1/Card/Image", 0, 0, 100, 100),
+      node("Row 2/Card/Frame", 0, 250, 100, 200),
+      node("Row 2/Card/Image", 0, 250, 100, 100),
+    ];
+    expect(adjacentPairs(nodes)).toEqual([{ a: "Row 1/Card/Frame", b: "Row 2/Card/Frame", axis: "y" }]);
+  });
+
+  it("사이에 다른 노드가 있으면 인접 쌍이 아님", () => {
+    const nodes = [node("Header", 0, 0, 1440, 80), node("Body", 0, 100, 1440, 50), node("Footer", 0, 200, 1440, 80)];
+    expect(adjacentPairs(nodes)).toEqual([
+      { a: "Body", b: "Footer", axis: "y" },
+      { a: "Header", b: "Body", axis: "y" },
+    ]);
+  });
+
+  it("알약형 반경은 높이가 달라도 같은 모양, 알약 ↔ 각진 모서리는 FAIL", () => {
+    const pill = obs(
+      exact.elements.map((e) =>
+        e.node === "Chips/Chip 1" && e.box
+          ? {
+              ...e,
+              box: { ...e.box, height: 40 },
+              style: {
+                ...style,
+                backgroundColor: "#dce4db",
+                radius: [20, 20, 20, 20] as [number, number, number, number],
+              },
+            }
+          : e,
+      ),
+    );
+    expect(status(evaluateDesign(screen, frame, pill, undefined, DEFAULT_TOLERANCES), "R-DES-09-02", "Chip 1")).toBe(
+      "PASS",
+    );
+    const square = obs(
+      exact.elements.map((e) =>
+        e.node === "Chips/Chip 1"
+          ? {
+              ...e,
+              style: { ...style, backgroundColor: "#dce4db", radius: [8, 8, 8, 8] as [number, number, number, number] },
+            }
+          : e,
+      ),
+    );
+    expect(status(evaluateDesign(screen, frame, square, undefined, DEFAULT_TOLERANCES), "R-DES-09-02", "Chip 1")).toBe(
+      "FAIL",
+    );
+  });
+
   it("글자 폭은 비율 허용오차, 높이는 px 허용오차", () => {
     const o = obs(
       exact.elements.map((e) =>
