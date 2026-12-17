@@ -13,20 +13,20 @@ export interface RawElement {
 export function measureInPage(mappings: Mapping[]): RawElement[] {
   const norm = (s: string | null) => (s ?? "").replace(/\s+/g, " ").trim();
   const num = (v: string) => (v === "normal" ? 0 : parseFloat(v));
-  const hex = (c: string) => {
-    const m = c.match(/[\d.]+/g);
-    if (!m || m.length < 3) return c;
-    const [r, g, b, a = "1"] = m;
-    const h = (x: string) => Math.round(parseFloat(x)).toString(16).padStart(2, "0");
-    const base = `#${h(r ?? "0")}${h(g ?? "0")}${h(b ?? "0")}`;
-    const alpha = parseFloat(a);
-    return alpha >= 1
-      ? base
-      : base +
-          Math.round(alpha * 255)
-            .toString(16)
-            .padStart(2, "0");
+  // 색 변환: index.ts가 주입한 cssColorToHex (color.ts) + 캔버스 sRGB 변환
+  const w = window as unknown as {
+    __fvColor: (c: string, toSrgb: (c: string) => [number, number, number, number] | null) => string;
   };
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const toSrgb = (c: string): [number, number, number, number] | null => {
+    if (!ctx || !CSS.supports("color", c)) return null;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = c;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r = 0, g = 0, b = 0, a = 0] = ctx.getImageData(0, 0, 1, 1).data;
+    return [r, g, b, a / 255];
+  };
+  const hex = (c: string) => w.__fvColor(c, toSrgb);
   const doc = (b: DOMRect): Box => ({
     x: Math.round((b.x + window.scrollX) * 100) / 100,
     y: Math.round((b.y + window.scrollY) * 100) / 100,

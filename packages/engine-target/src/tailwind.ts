@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { StyleFinding, StyleObservation } from "@fe-verdict/schema";
-import { groupOf } from "./groups.js";
+import { groupOf } from "@fe-verdict/engine-static";
 
 interface TwNode {
   compile(

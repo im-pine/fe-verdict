@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Browser } from "playwright-core";
 import type { ElementObservation, Mapping, ScreenObservation, Viewport } from "@fe-verdict/schema";
+import { cssColorToHex } from "./color.js";
 import { measureInPage, type RawElement } from "./measure.js";
 
 export interface ScreenTask {
@@ -48,6 +49,7 @@ export async function measureScreen(
     await page.addStyleTag({ content: NO_MOTION });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
+    await page.evaluate(`window.__fvColor = ${cssColorToHex.toString()}`);
     const raw: RawElement[] = await page.evaluate(measureInPage, task.mappings);
     const cdp = await ctx.newCDPSession(page);
     await cdp.send("DOM.enable");

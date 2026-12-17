@@ -5,7 +5,7 @@ import { cpSync, readFileSync, writeFileSync } from "node:fs";
 import { arch } from "node:os";
 import { chromium } from "playwright-core";
 import { measureScreen } from "@fe-verdict/engine-render";
-import { scanTailwind } from "@fe-verdict/engine-static";
+import { scanTailwind } from "./tailwind.js";
 import type { Observations } from "@fe-verdict/schema";
 import type { ProbeTask } from "./task.js";
 

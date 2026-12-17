@@ -51,7 +51,13 @@ export function runTarget(t: TargetRun): Observations {
       started.push(name);
     }
 
-    const digest = run("docker", ["image", "inspect", "--format", "{{index .RepoDigests 0}}", t.image]);
+    const digest = run("docker", [
+      "image",
+      "inspect",
+      "--format",
+      "{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}{{.Id}}{{end}}",
+      t.image,
+    ]);
     const task: ProbeTask = { ...t.task, sourceRevision: revision, image: digest || t.image };
     writeFileSync(join(t.outDir, "task.json"), JSON.stringify(task, null, 1));
     const r = spawnSync(
@@ -65,7 +71,9 @@ export function runTarget(t: TargetRun): Observations {
         String(t.cpus ?? 4),
         "--memory",
         t.memory ?? "6g",
-        "--ipc=host",
+        // Chromium 공유 메모리: 호스트 IPC를 같이 쓰지 않고 컨테이너 안 /dev/shm만 키운다
+        "--shm-size",
+        "1g",
         "-v",
         `${src}:/src:ro`,
         "-v",
