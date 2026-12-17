@@ -59,7 +59,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 
 | 영역 | 후보 (최신 확인 2026-12-16) | 상태 | 이유 · 비고 | 대안 |
 |---|---|---|---|---|
-| 브라우저 | `playwright` 1.66 (라이브러리, 테스트 러너 아님) | 제안 | Chromium 실행 · 화면 크기 · DPR · CDP 세션 · 대기 | puppeteer |
+| 브라우저 | `playwright` 1.66 (라이브러리, 테스트 러너 아님) — 실행 이미지 태그와 같은 버전으로 고정 (스파이크는 1.63 이미지, 올리면 S-3 · S-5 재확인) | 제안 | Chromium 실행 · 화면 크기 · DPR · CDP 세션 · 대기 | puppeteer |
 | 캐스케이드 | CDP `CSS.getMatchedStylesForNode` (Playwright CDP 세션) + **도구가 승자 계산** | S-3 확인 | 라이브러리 없음. 계산값 대조 3,656/3,656 일치. 논리→물리 속성 변환 필수 | — |
 | 접근성 | `axe-core` 4.14 | 제안 | 사실상 표준 규칙 · "판단 불가" 구분 | — |
 | 이미지 비교 | `pixelmatch` 8 + `pngjs` 7 | 제안 (S-1에서 요소 대조 경로 확인, 이미지 차이 비교는 개발 첫 단계 테스트) | 순수 JS · 결정적 | `odiff-bin` · `sharp` |
@@ -79,9 +79,9 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | Figma REST 타입 | `@figma/rest-api-spec` | 제안 | 공식 타입 | — |
 | PDF 시안 | `pdfjs-dist` | 제안 | PDF 페이지를 래스터로 (L1 원천) | Chromium 렌더 |
 | DTCG 토큰 | 자체 파서 (DTCG 2025.10 스키마) + `zod` | 제안 | 형식이 단순 · 안정판 | `style-dictionary` |
-| 원천 인증 정보 | MVP: 파일(`~/.config/fe-verdict/`, 권한 600) · 후속: 운영체제 키체인 | 제안 | S-1에서 파일 방식으로 실사용 확인, 키체인은 OS별 대응 필요 | — |
+| 원천 인증 정보 | MVP: 파일(`~/.config/fe-verdict/`, 권한 600) · 후속: 운영체제 키체인 | 제안 | S-1에서 저장소 밖 파일(권한 600)에 둔 토큰으로 REST 인증 확인, 키체인은 OS별 대응 필요 | — |
 
-## 4.1 규칙 설정 (ESLint식, `docs/spec/configuration.md`)
+## 4.1 규칙 설정 (제안 — ESLint식, `docs/spec/configuration.md`)
 
 | 항목 | 제안 |
 |---|---|
