@@ -6,6 +6,12 @@
     },
     {
       "path": "packages/core"
+    },
+    {
+      "path": "packages/design-core"
+    },
+    {
+      "path": "packages/adapter-psd"
     }
   ]
 }

@@ -90,3 +90,65 @@ export interface Verdict {
   resolvedDebts: DebtEntry[];
   waived: JudgedResult[];
 }
+
+// ── 디자인 스냅샷 (design-sources.md §3) ──
+
+export const DESIGN_SNAPSHOT_FORMAT = "fe-verdict.design-snapshot/1";
+
+export type Capability =
+  "geometry" | "styles" | "textMetrics" | "tokenRefs" | "tokenNames" | "raster" | "layout" | "components";
+export type CapabilityLevel = "full" | "partial" | "none";
+
+/** 프레임 원점 기준 CSS px */
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface DesignText {
+  content: string;
+  family: string;
+  weight: number;
+  /** px */
+  size: number;
+  /** px. 원천이 자동 행간이면 없음 */
+  lineHeight?: number;
+  /** px */
+  letterSpacing: number;
+  /** #rrggbb 또는 #rrggbbaa */
+  color?: string;
+  /** 원천 표기 그대로 (환산 전) */
+  raw: Record<string, unknown>;
+}
+
+export interface DesignNode {
+  /** 프레임 안에서 유일한 경로 (예: `Grid/Row 1/Card 1`) */
+  id: string;
+  parent?: string;
+  kind: "group" | "text" | "shape" | "image" | "other";
+  name: string;
+  box: Box;
+  visible: boolean;
+  opacity: number;
+  fill?: string;
+  /** 모서리 반경 [좌상, 우상, 우하, 좌하] px */
+  radius?: [number, number, number, number];
+  text?: DesignText;
+}
+
+export interface DesignFrame {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  nodes: DesignNode[];
+}
+
+export interface DesignSnapshot {
+  format: typeof DESIGN_SNAPSHOT_FORMAT;
+  source: { tool: string; adapter: string; fileName: string; contentHash: string };
+  capabilities: Record<Capability, CapabilityLevel>;
+  frames: DesignFrame[];
+}

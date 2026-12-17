@@ -12,3 +12,6 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# 생성물 (fixtures/figmamcp/make-psd.ts로 만듦)
+fixtures/**/*.psd
