@@ -1,0 +1,24 @@
+{
+  "name": "@fe-verdict/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "fe-verdict": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    }
+  },
+  "dependencies": {
+    "@fe-verdict/adapter-psd": "workspace:*",
+    "@fe-verdict/core": "workspace:*",
+    "@fe-verdict/orchestrator": "workspace:*",
+    "@fe-verdict/report": "workspace:*",
+    "@fe-verdict/schema": "workspace:*",
+    "@fe-verdict/store": "workspace:*",
+    "commander": "15.1.0"
+  }
+}

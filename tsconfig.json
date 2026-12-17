@@ -21,6 +21,18 @@
     },
     {
       "path": "packages/engine-target"
+    },
+    {
+      "path": "packages/store"
+    },
+    {
+      "path": "packages/orchestrator"
+    },
+    {
+      "path": "packages/report"
+    },
+    {
+      "path": "packages/cli"
     }
   ]
 }
