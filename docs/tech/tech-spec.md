@@ -50,7 +50,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | `@fe-verdict/cli` | 명령 진입점 (`verify` · `approve` · `snapshot` · `report` …) | 호스트 | CLI 라이브러리 |
 | `container/` | 실행 이미지 정의 (Node · Chromium · 글꼴 · locale · 시간대) | — | — |
 
-- 의존 방향: `cli → orchestrator → (engine-*, store, design-core → adapter-*) → schema`, `orchestrator → core → schema`. **core는 엔진 · 저장소를 모른다**
+- 의존 방향: `cli → orchestrator → (engine-*, store, adapter-*) → schema`, `adapter-* → design-core → schema`(어댑터가 design-core 인터페이스를 구현), `adapter-render → engine-render`. 계약의 원천 종류로 어댑터를 고르고 부르는 쪽은 orchestrator, `orchestrator → core → schema`. **core는 엔진 · 저장소를 모른다**
 - 엔진은 "관측 결과"만 돌려준다. 상태(PASS/FAIL …) 부여는 core만 한다
 
 ## 4. 외부 라이브러리 (제안 — 사용자 확인 대상)
@@ -160,7 +160,7 @@ function judge(input: {
 | 3 | 겹쳐쓰기 허용: 변형(반응형 · 상태) 덮어쓰기 · Tailwind 의도 조합(`transition-*` + `duration-*` 등) · 프레임워크 생성 인라인(`next/image`) | S-3 분류 | 규칙 카탈로그 STY 겹쳐쓰기 |
 | 4 | 계약 `target.runtime`에 단계별 환경 변수 · 보조 서비스 선언 | S-5: `postinstall`이 DB URL 요구, DB 필요 | 판정 · 데이터 모델 Contract |
 | 5 | 기준 이미지에 실행 이미지 다이제스트 · CPU 아키텍처 기록, 같은 아키텍처끼리만 비교 | S-5 미확인 항목 대비 | 판정 · 데이터 모델 · TRU-26 |
-| 6 | 위치는 부모 · 앞 형제 기준 간격을 먼저 판정하고, 절대 위치 차이는 원인 요소의 연쇄로 묶음 | S-1: 원인 3개가 FAIL 16개로 번짐 | 기능명세 DES-06 · 07 · 연쇄 허용 |
+| 6 | 위치는 부모 · 앞 형제 기준 간격을 먼저 판정하고, 절대 위치 차이는 원인 요소의 연쇄로 묶음 | S-1: 실제 차이 3개가 FAIL 13개로 번짐 | 기능명세 DES-06 · 07 · 연쇄 허용 |
 | 7 | 간격(요소 사이 거리)을 요소 크기 · 위치와 별도 항목으로 판정 | S-1: 열 간격 26 → 24가 요소별 허용오차 안으로 숨음 | 기능명세 DES-07 |
 | 8 | 글자 노드: 가로는 글자 상자, 세로는 줄 상자로 측정. 글자 폭은 비율 허용오차 또는 정상 차이 실측 후 승인 | S-1: 한글 문단 폭 +2% (같은 글꼴) | 기능명세 DES-06 · 08 |
 | 9 | 디자인 쪽 모순(같은 컴포넌트 인스턴스가 서로 다른 크기)은 구현 FAIL과 구분해 "기준 확인 필요"로 보고 | S-1: 칩 41 · 43 | 판정 모델 (REVIEW_REQUIRED 후보) |
