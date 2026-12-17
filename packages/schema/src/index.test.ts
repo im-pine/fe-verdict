@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { STATUSES } from "./index.js";
+import { STATUSES, VERDICTS } from "./index.js";
 
-describe("STATUSES", () => {
-  it("개별 상태 8종", () => {
+describe("schema 상수", () => {
+  it("개별 상태 8종 · 전체 판정 4종", () => {
     expect(STATUSES).toHaveLength(8);
+    expect(VERDICTS).toEqual(["BLOCKED", "PENDING", "CONDITIONAL", "APPROVED"]);
   });
 });
