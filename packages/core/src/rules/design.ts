@@ -178,7 +178,10 @@ export function evaluateDesign(
       const B = byId.get(bId);
       const ea = el.get(aId)?.box;
       const eb = el.get(bId)?.box;
-      if (!A || !B) continue;
+      if (!A || !B) {
+        results.push({ ...base, status: "NO_REFERENCE", message: "디자인에 쌍의 노드가 없음" });
+        continue;
+      }
       if (!ea || !eb) {
         results.push({ ...base, status: "ERROR", message: "쌍의 요소를 찾지 못해 간격을 잴 수 없음" });
         continue;
