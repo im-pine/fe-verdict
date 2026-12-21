@@ -160,6 +160,27 @@ describe("judge — 결정성 (§4)", () => {
   });
 });
 
+describe("judge — 예외 · 부채 보정", () => {
+  it("만료 시각 표기가 달라도 실제로 가장 늦은 예외를 고름", () => {
+    const v = judge(
+      input({
+        expectations: [exp("A")],
+        results: [res("A", "FAIL")],
+        waivers: [waiver("A", "2027-01-01T08:00:00+09:00"), waiver("A", "2027-01-01T00:00:00Z")],
+      }),
+    );
+    expect(v.results[0]?.waiver?.expiresAt).toBe("2027-01-01T00:00:00Z");
+  });
+
+  it("오류 · 미실행 검사가 있으면 해결된 부채로 보고하지 않음", () => {
+    const base = { revision: "base", entries: [{ fingerprint: "fp" }] };
+    const err = judge(input({ expectations: [exp("A")], results: [res("A", "ERROR")], debtBaseline: base }));
+    expect(err.resolvedDebts).toEqual([]);
+    const ok = judge(input({ expectations: [exp("A")], results: [res("A", "PASS")], debtBaseline: base }));
+    expect(ok.resolvedDebts.map((d) => d.fingerprint)).toEqual(["fp"]);
+  });
+});
+
 describe("judge — 예외 경계", () => {
   it("흔들린 결과에는 유효한 예외도 적용 안 됨", () => {
     const v = judge(

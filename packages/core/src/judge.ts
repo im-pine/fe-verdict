@@ -71,9 +71,12 @@ export function judge(input: JudgeInput): Verdict {
         .filter(
           (w) => w.ruleId === exp.ruleId && w.unit === exp.unit && Date.parse(w.expiresAt) > Date.parse(input.now),
         )
-        .sort(
-          (a, b) => b.expiresAt.localeCompare(a.expiresAt) || JSON.stringify(a).localeCompare(JSON.stringify(b)),
-        )[0];
+        .sort((a, b) => {
+          const d = Date.parse(b.expiresAt) - Date.parse(a.expiresAt);
+          if (d) return d;
+          const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
+          return x < y ? -1 : x > y ? 1 : 0;
+        })[0];
     }
 
     const out: JudgedResult = { ...raw, level: exp.level, originalStatus: raw.status, status, debt };
@@ -165,7 +168,10 @@ export function judge(input: JudgeInput): Verdict {
     results: judged,
     warnings: judged.filter((r) => r.level === "warning"),
     debts: judged.filter((r) => r.debt),
-    resolvedDebts: input.debtBaseline.entries.filter((e) => !seenDebt.has(e.fingerprint)),
+    // 실행이 완전할 때만 "해결": 오류 · 미실행 검사가 있으면 지문이 안 보여도 해결로 치지 않음 (verdict-and-data §2.2)
+    resolvedDebts: judged.some((r) => r.status === "ERROR" || r.status === "NOT_RUN")
+      ? []
+      : input.debtBaseline.entries.filter((e) => !seenDebt.has(e.fingerprint)),
     waived: judged.filter((r) => r.status === "WAIVED"),
   };
 }

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { Browser } from "playwright-core";
 import type { ElementObservation, Mapping, ScreenObservation, Viewport } from "@fe-verdict/schema";
 import { cssColorToHex } from "./color.js";
+import { screenshotName } from "./files.js";
 import { measureInPage, type RawElement } from "./measure.js";
 
 export interface ScreenTask {
@@ -19,11 +20,12 @@ export interface RenderOptions {
   timezoneId: string;
 }
 
-// 렌더 고정 조건 (S-5): 시계 · 난수 고정, 애니메이션 끔, 글꼴 로드 대기
+// 렌더 고정 조건 (S-5): 시계(Date.now · new Date()) · 난수 고정, 애니메이션 끔, 글꼴 로드 대기
+const FIXED_TIME = Date.parse("2026-01-01T00:00:00Z");
 const FREEZE = `(() => {
-  const t = 1767225600000; Date.now = () => t;
   let s = 42; Math.random = () => ((s = (s * 16807) % 2147483647) / 2147483647);
 })()`;
+
 const NO_MOTION =
   "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}";
 
@@ -43,6 +45,7 @@ export async function measureScreen(
   });
   try {
     await ctx.addInitScript(FREEZE);
+    await ctx.clock.setFixedTime(FIXED_TIME);
     const page = await ctx.newPage();
     await page.goto(opt.baseUrl + task.route, { waitUntil: "load" });
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => undefined);
@@ -74,7 +77,7 @@ export async function measureScreen(
     }
 
     const png = await page.screenshot({ fullPage: true });
-    const file = `screen-${task.route.replace(/[^\w]+/g, "_")}-${task.viewport.width}.png`;
+    const file = screenshotName(task.route, task.viewport);
     await writeFile(join(opt.outDir, file), png);
     return {
       route: task.route,
