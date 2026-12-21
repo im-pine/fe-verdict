@@ -26,7 +26,7 @@ scope: 3단계 3-4 — 확정 스택, 패키지 구조, 외부 라이브러리, 
 | 항목 | 제안 | 이유 | 대안 |
 |---|---|---|---|
 | Node | 24 LTS 고정 (`engines` + 컨테이너 이미지) | 첫 대상이 Node ≥ 24 요구 · LTS | 22 LTS |
-| TypeScript | 5.x `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` | 판정 코어 결정성 · 타입 안정 | — |
+| TypeScript | 6.0 `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` (1차 개발에서 5.x → 6.0.3으로 변경: 최신 7은 `typescript-eslint` 8.76의 peer `<6.1.0` 밖) | 판정 코어 결정성 · 타입 안정 | 5.x |
 | 모듈 | ESM 전용 | Node 24 · 대상 Tailwind 패키지가 ESM | CJS 병행 (불필요) |
 | 패키지 관리 | pnpm 워크스페이스 (모노레포) | 패키지 경계 · 잠금 파일 · 엄격한 의존성 | npm 워크스페이스 |
 | 빌드 | `tsc` 프로젝트 참조 (번들러 없음) | 의존성 최소, 소스 위치 그대로 | tsdown · tsup |
