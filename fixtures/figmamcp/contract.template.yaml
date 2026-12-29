@@ -1,0 +1,101 @@
+# FigmaMcp 상품 목록(/products, 1440) ↔ PSD 디자인 원천 — 1차 개발 끝에서 끝까지 검증용 계약
+# __REPO__ · __PSD__ · __HASH__ 는 scripts/e2e-figmamcp.sh가 채운다
+version: 1
+target:
+  repo: __REPO__
+  revision: HEAD
+  locale: ko-KR
+  timezone: Asia/Seoul
+  runtime:
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      DATABASE_URL: postgresql://postgres:fv@db:5432/figmamcp_test?schema=public
+      ADMIN_PASSWORD: fv-admin
+    services:
+      - name: db
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: fv, POSTGRES_DB: figmamcp_test }
+    steps:
+      - name: install
+        run: pnpm install --frozen-lockfile
+      - name: prepare
+        # DB가 뜰 때까지 기다린 뒤 초기화 · 시드
+        run: >-
+          for i in $(seq 30); do pg_isready -h db >/dev/null 2>&1 && break; node -e "require('net').connect(5432,'db').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))" && break; sleep 1; done;
+          PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION=yes pnpm exec prisma migrate reset --force && pnpm db:seed
+      - name: build
+        run: pnpm build
+    start: pnpm start -p 3800
+    port: 3800
+design:
+  source: { adapter: psd, path: __PSD__ }
+  snapshot: { contentHash: __HASH__ }
+  screens:
+    - route: /products
+      viewport: { width: 1440, height: 900 }
+      frame: document
+      mappings:
+        - { node: Background, selector: body }
+        - { node: Header, selector: "header:not(.bg-section)" }
+        - { node: "Page Head/Background", selector: header.bg-section }
+        - { node: "Page Head/Title", selector: h1, text: All Products }
+        - { node: "Page Head/Description", selector: header.bg-section p }
+        - { node: "Filter Bar/Chips", selector: section .overflow-x-auto }
+        - {
+            node: "Filter Bar/Chips/Chip 1",
+            selector: "section .overflow-x-auto > :is(a, button, span.inline-flex)",
+            index: 0,
+          }
+        - {
+            node: "Filter Bar/Chips/Chip 2",
+            selector: "section .overflow-x-auto > :is(a, button, span.inline-flex)",
+            index: 1,
+          }
+        - {
+            node: "Filter Bar/Chips/Chip 3",
+            selector: "section .overflow-x-auto > :is(a, button, span.inline-flex)",
+            index: 2,
+          }
+        - {
+            node: "Filter Bar/Chips/Chip 4",
+            selector: "section .overflow-x-auto > :is(a, button, span.inline-flex)",
+            index: 3,
+          }
+        - {
+            node: "Filter Bar/Chips/Chip 5",
+            selector: "section .overflow-x-auto > :is(a, button, span.inline-flex)",
+            index: 4,
+          }
+        - { node: "Filter Bar/Count", selector: span, text: 총 12개 }
+        - { node: "Grid/Row 1/Card 1/Frame", selector: "ul.grid > li > a", index: 0 }
+        - { node: "Grid/Row 1/Card 1/Image", selector: "ul.grid > li > a > div", index: 0 }
+        - { node: "Grid/Row 1/Card 2/Frame", selector: "ul.grid > li > a", index: 1 }
+        - { node: "Grid/Row 1/Card 2/Image", selector: "ul.grid > li > a > div", index: 1 }
+        - { node: "Grid/Row 1/Card 3/Frame", selector: "ul.grid > li > a", index: 2 }
+        - { node: "Grid/Row 1/Card 3/Image", selector: "ul.grid > li > a > div", index: 2 }
+        - { node: "Grid/Row 1/Card 4/Frame", selector: "ul.grid > li > a", index: 3 }
+        - { node: "Grid/Row 1/Card 4/Image", selector: "ul.grid > li > a > div", index: 3 }
+        - { node: "Grid/Row 2/Card 1/Frame", selector: "ul.grid > li > a", index: 4 }
+        - { node: "Grid/Row 2/Card 1/Image", selector: "ul.grid > li > a > div", index: 4 }
+        - { node: "Grid/Row 2/Card 2/Frame", selector: "ul.grid > li > a", index: 5 }
+        - { node: "Grid/Row 2/Card 2/Image", selector: "ul.grid > li > a > div", index: 5 }
+        - { node: "Grid/Row 2/Card 3/Frame", selector: "ul.grid > li > a", index: 6 }
+        - { node: "Grid/Row 2/Card 3/Image", selector: "ul.grid > li > a > div", index: 6 }
+        - { node: "Grid/Row 2/Card 4/Frame", selector: "ul.grid > li > a", index: 7 }
+        - { node: "Grid/Row 2/Card 4/Image", selector: "ul.grid > li > a > div", index: 7 }
+        - { node: "Grid/Row 3/Card 1/Frame", selector: "ul.grid > li > a", index: 8 }
+        - { node: "Grid/Row 3/Card 1/Image", selector: "ul.grid > li > a > div", index: 8 }
+        - { node: "Grid/Row 3/Card 2/Frame", selector: "ul.grid > li > a", index: 9 }
+        - { node: "Grid/Row 3/Card 2/Image", selector: "ul.grid > li > a > div", index: 9 }
+        - { node: "Grid/Row 3/Card 3/Frame", selector: "ul.grid > li > a", index: 10 }
+        - { node: "Grid/Row 3/Card 3/Image", selector: "ul.grid > li > a > div", index: 10 }
+        - { node: "Grid/Row 3/Card 4/Frame", selector: "ul.grid > li > a", index: 11 }
+        - { node: "Grid/Row 3/Card 4/Image", selector: "ul.grid > li > a > div", index: 11 }
+        - { node: Footer, selector: footer }
+style:
+  entry_css: src/app/globals.css
+  # 레이아웃 크기 하드코딩은 경고로 (configuration.md §4 예)
+  property_levels: { layout_size: warn }
+rules:
+  R-DES-*: error
+  R-STY-*: error

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    { "path": "../schema" },
+    { "path": "../core" },
+    { "path": "../design-core" },
+    { "path": "../adapter-psd" },
+    { "path": "../engine-target" },
+    { "path": "../store" }
+  ]
+}
